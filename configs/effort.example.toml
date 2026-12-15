@@ -1,0 +1,30 @@
+# Opt-in reasoning-effort, thinking-switch and literal special-token checks,
+# written against the DeepSeek API documentation retrieved on 2026-12-15.
+# Outside the bounded core. Every new rule is diagnostic until a dated official
+# capture calibrates it; C01 is the calibrated functional control `dpv verify` needs.
+# Inspect the plan first: `dpv plan --config <this-file> --policy strict-contract-v1`.
+# The key stays in DEEPSEEK_API_KEY; never put it in this file.
+[run]
+profile = "deepseek-effort-2026-12-15-v1"
+suite = "effort"
+protocols = ["chat", "responses"]
+repetitions = 1
+concurrency = 1
+max_attempts_per_endpoint = 69
+retries = 0
+scorer_revision = "effort-v1"
+
+# Releases are operator declarations read from GET /models on 2026-12-15
+# (deepseek-flash: DeepSeek-V4.1-Flash, badge 1214). Aliases are mutable:
+# recheck GET /models before a run and record what it lists.
+[endpoints.flash]
+base_url = "https://api.deepseek.com"
+api_key_env = "DEEPSEEK_API_KEY"
+model = "deepseek-flash"
+model_release = "DeepSeek-V4.1-Flash-1214"
+
+[endpoints.pro]
+base_url = "https://api.deepseek.com"
+api_key_env = "DEEPSEEK_API_KEY"
+model = "deepseek-v4-pro"
+model_release = "DeepSeek-V4-Pro"

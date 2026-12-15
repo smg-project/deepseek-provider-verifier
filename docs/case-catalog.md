@@ -97,7 +97,9 @@ toward both conversation and endpoint/run bounds. Explicit request recipes retai
 history even for assistant turns with no tool calls. Tool continuation executes
 only `lookup_fixture` and `add_integers`, with exact argument types and keys.
 Unknown or malformed calls are never repaired or executed. Model identity,
-stream setting, thinking mode, and output ceilings override recipe options.
+stream setting, thinking mode, and output ceilings override recipe options. A
+step's explicit `reasoning_controls` replace only the thinking-mode fields (see
+the opt-in effort catalog below).
 
 Retries default to zero. An explicit retry allowance permits recovery from listed
 transient HTTP statuses (408, 429, 500, 502, 503, 504) and transport failures;
@@ -204,3 +206,34 @@ its resource caps and semantic expectations participate in the existing hashes.
 See [depth suites](reliability-depth.md) for inventories, measurement limits,
 per-endpoint declarations, and examples. `reliability.json` is derived and stays
 outside the canonical result/checkpoint schema. Historical records are unchanged.
+
+
+## Opt-in effort catalog
+
+`cases/effort.jsonl` (`effort-v1`) holds A01–A10 effort names, B01–B05 thinking
+switches and T01–T02 literal special-token text, loaded only when a preset names
+them. `deepseek-effort-2026-12-15-v1` selects them with C01 as the functional
+control. The table, sources, diagnostic status and calibration procedure are in
+[contract sources](contract-sources.md#reasoning-effort-thinking-switches-and-literal-special-token-text-december-15).
+B01–B04 are Chat-only and B05 is Responses-only; the other protocol keeps a
+visible SKIP template so every selected ID exists for both protocols.
+
+Two recipe features exist for this catalog and are available to any case:
+
+- A step's `reasoning_controls` object states the protocol's mode fields (Chat
+  `thinking` and `reasoning_effort`; Responses `reasoning`). The runner sends
+  exactly those fields, with unvalidated values, and omits the unstated ones,
+  instead of deriving them from the case mode. The controls apply to their own
+  step only, and the same fields may not also appear in `request`. Steps
+  without the key keep the forced mode fields described above.
+- A `sibling_requests` oracle sends every step as an independent one-message
+  request: no history or assistant replay, and later steps still run after a
+  4xx. Transport, authentication, payment, rate-limit and server failures stop
+  the case as ERROR. `siblings` gives each step a label, an expected HTTP
+  status and, optionally, expected reasoning presence. `comparisons` relate the
+  reported prompt-side token counts of two siblings: `equal`, optionally
+  `distinct_from` discriminating siblings, or `exceeds` `by_more_than` a margin.
+  A `null` expectation or relation needs a `pending` note; it records the
+  observation as INCONCLUSIVE until calibration fills it. Accepted siblings
+  keep the envelope, terminal, structural-violation and channel checks. For
+  these cases the case mode only selects the output-token cap.

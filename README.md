@@ -102,6 +102,38 @@ Each run includes per-prompt failure rates and uncertainty in a derived
 records both-model results, verifier fixes, and remaining failures. See the
 [coverage, exact budgets, interpretation, and endpoint setup](docs/reliability-depth.md).
 
+## Reasoning effort and special-token text
+
+The opt-in `deepseek-effort-2026-12-15-v1` profile checks how a provider handles
+effort names, the thinking switches, and literal special-token spellings,
+against the DeepSeek API documentation retrieved on 2026-12-15. Chat
+`reasoning_effort` and Responses `reasoning.effort` accept `none`, `low`, `high`
+and `max`. `none` disables thinking; `minimal` maps to `low`, and `medium` and
+`xhigh` map to `high`. With the mode fields omitted, thinking is enabled at
+`high`. Chat `thinking.type` takes precedence over `reasoning_effort` for the
+mode. It is not part of the bounded core.
+
+Cases A01–A10, B01–B05 and T01–T02 send small independent sibling requests and
+compare their status, reasoning presence, and the reported prompt-token counts.
+For example, `minimal` must count like `low`, and four lines of `<｜User｜>` or
+`</think>` must count as text. No tokenizer is needed. Plan it offline, then
+run both official models in one evidence directory, with the key only in
+`DEEPSEEK_API_KEY`:
+
+```sh
+uv run dpv plan --config configs/effort.example.toml --policy strict-contract-v1
+uv run dpv verify --config configs/effort.example.toml \
+  --endpoint flash --endpoint pro --policy strict-contract-v1 --out runs/effort
+```
+
+Each endpoint has 38 trials (with C01 as the functional control) and at most 69
+requests. Five inapplicable trials send none, so 64 are sent. The run has a
+138-request ceiling and 59,904 output tokens. Every new rule is diagnostic
+until a dated official capture calibrates it, so this run exits 2. Read the
+`SIBLING_*` groups in `runs/effort/summary.md`. Undocumented values (`ultra`,
+`37`, `"37"`, `0.5`) only record observations. See the
+[cases, sources and comparison design](docs/contract-sources.md#reasoning-effort-thinking-switches-and-literal-special-token-text-december-15).
+
 ## Four-request offline fixture example
 
 The installed distribution includes `configs/offline-fixture.example.toml`, `profiles/offline-confirmation.example.json`, and a small standard-library fixture provider. The profile selects C01 for Chat and Responses in streaming and non-streaming modes: exactly four requests to one endpoint. C02, C17, and C20 attach assertions to those requests without increasing the budget.
