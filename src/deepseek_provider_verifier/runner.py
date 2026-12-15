@@ -27,6 +27,7 @@ from .mock_tools import execute_tool
 from .protocols.chat import assemble_chat, assemble_chat_json
 from .protocols.responses import assemble_responses, assemble_responses_json
 from .records import (
+    REASONING_FIELDS,
     Attempt,
     AttemptMetric,
     Case,
@@ -36,6 +37,7 @@ from .records import (
     ResumeState,
     RunResult,
 )
+from .sibling_cases import infrastructure_status
 from .sse import decode_sse
 from .transport import send_request
 
@@ -180,6 +182,12 @@ def _request(case: Case, endpoint, recipe: dict, history: list, options: dict) -
         )
         payload.pop("max_tokens", None)
         payload.pop("max_completion_tokens", None)
+    if "reasoning_controls" in recipe:
+        # Explicit controls replace the mode defaults above: send exactly the
+        # stated fields, omit the others, and never carry them to later steps.
+        for field in REASONING_FIELDS[case.protocol]:
+            payload.pop(field, None)
+        payload.update(copy.deepcopy(recipe["reasoning_controls"]))
     return payload
 
 
@@ -595,6 +603,23 @@ async def execute_manifest(
                         break
                 if reason:
                     break
+                if case.oracle.get("kind") == "sibling_requests":
+                    # Independent requests: a 4xx can be a step's expected
+                    # outcome, so only execution or infrastructure failures stop.
+                    last = observations[-1]
+                    if (
+                        has_execution_error(last)
+                        or infrastructure_status(last.status_code)
+                        or recipe_index + 1 >= len(case.steps)
+                    ):
+                        break
+                    if step + 1 >= case.max_requests:
+                        reason = "CONVERSATION_LIMIT"
+                        break
+                    history, options = [], {}
+                    step += 1
+                    recipe_index += 1
+                    continue
                 if (
                     observations[-1].transport_error
                     or (observations[-1].status_code or 200) >= 400
