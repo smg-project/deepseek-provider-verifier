@@ -140,7 +140,9 @@ captures stay private and are not included in the repository or release.
 
 `deepseek-effort-2026-12-15-v1` is an opt-in profile for the effort names, the
 Chat thinking switch and literal special-token spellings. It is outside the
-bounded core. Its sources are the Chat Completions and Responses references and
+bounded core. It was run against the official API, and
+`deepseek-effort-2026-12-15-v2` promotes what that capture established (see the
+calibration below). Its sources are the Chat Completions and Responses references and
 the model listing, retrieved on **2026-12-15 at 11:15 PST**; the
 [bounded capture](sources/deepseek-effort-2026-12-15.md) records page hashes and
 hashed excerpts. In summary:
@@ -157,33 +159,34 @@ hashed excerpts. In summary:
   `deepseek-v4-pro` (DeepSeek-V4-Pro), both with supported levels `low`, `high`,
   `max` and default level `high`.
 
-**Every new rule is diagnostic and non-gating.** No live capture exists for this
-workload, and a rule becomes a gate only with calibration evidence for the exact
-model and variant. Each rule records `conditions.gate_candidate`: `true` where
-the expected outcome is documented (or, for T01/T02, project policy), `false`
-where the official answer is not documented. C01 is included unchanged as the
-functional control that `dpv verify` requires; its two rules keep their
-September 22 calibration for both models.
+In v1, the profile that was run, **every new rule is diagnostic and
+non-gating**, because no capture existed yet. Each v1 rule records
+`conditions.gate_candidate`: `true` where the expected outcome is documented
+(or, for T01/T02, project policy), `false` where the official answer was not
+documented. Those cases held `null` placeholders that the calibration filled
+(`effort-v2` templates). C01 is included unchanged as the functional control that
+`dpv verify` requires; its two rules keep their September 22 calibration for both
+models in both profiles.
 
-| ID | Sibling requests, in order | Assertions | Gate candidate |
-| --- | --- | --- | --- |
-| A01 | Chat: effort `none`; `thinking.type` disabled. Responses: effort `none` | 200, no reasoning; Chat prompt tokens equal | yes |
-| A02 | `low`, `high`, `max` | 200 and reasoning for each | yes |
-| A03 | `low`, `minimal`, `high` | 200 and reasoning; `minimal` counts like `low`, decisive only if `high` differs | yes |
-| A04 | `high`, `medium`, `low` | as A03: `medium` counts like `high`, `low` differs | yes |
-| A05 | `high`, `xhigh`, `max` | as A03: `xhigh` counts like `high`, `max` differs | yes |
-| A06 | `ultra`, `max` | status, reasoning and `ultra` vs `max` recorded for calibration | no |
-| A07 | `turbo`, `HIGH` | HTTP 400 for each | yes |
-| A08 | integer `37` | status and reasoning recorded for calibration | no |
-| A09 | string `"37"` | status and reasoning recorded for calibration | no |
-| A10 | number `0.5` | status and reasoning recorded for calibration | no |
-| B01 | Chat: both mode fields omitted; `high`; `low` | reasoning; omitted counts like `high`, `low` differs | yes (Responses SKIP) |
-| B02 | Chat: `thinking.type` disabled with `high` | 200, no reasoning | yes (Responses SKIP) |
-| B03 | Chat: `thinking.type` enabled with `none` | 200, reasoning | yes (Responses SKIP) |
-| B04 | Chat: enabled with `low`; `minimal`; `high` | reasoning; enabled+`minimal` counts like enabled+`low`, enabled+`high` differs | yes (Responses SKIP) |
-| B05 | Responses: `reasoning` omitted; `high`; `low` | reasoning; omitted counts like `high`, `low` differs | yes (Chat SKIP) |
-| T01 | Four lines `function`; four lines `<｜User｜>` | marker request counts more than one prompt token above the plain one | yes |
-| T02 | Four lines `function`; four lines `</think>` | as T01 | yes |
+| ID | Sibling requests, in order | Assertions (current catalog) | v1 candidate | v2 gate |
+| --- | --- | --- | --- | --- |
+| A01 | Chat: effort `none`; `thinking.type` disabled. Responses: effort `none` | 200, no reasoning; Chat prompt tokens equal | yes | both models |
+| A02 | `low`, `high`, `max` | 200 and reasoning for each | yes | both models |
+| A03 | `low`, `minimal`, `high` | 200 and reasoning; `minimal` counts like `low`, decisive only if `high` differs | yes | pro |
+| A04 | `high`, `medium`, `low` | as A03: `medium` counts like `high`, `low` differs | yes | pro |
+| A05 | `high`, `xhigh`, `max` | as A03: `xhigh` counts like `high`, `max` differs | yes | pro |
+| A06 | `ultra`, `max` | 200 and reasoning; `ultra` counts like `max` (observed) | no | pro |
+| A07 | `turbo`, `HIGH` | HTTP 422 for each (observed; v1 expected 400) | yes | both models |
+| A08 | integer `37` | HTTP 400 (observed) | no | both models |
+| A09 | string `"37"` | HTTP 422 (observed) | no | both models |
+| A10 | number `0.5` | HTTP 400 (observed) | no | both models |
+| B01 | Chat: both mode fields omitted; `high`; `low` | reasoning; omitted counts like `high`, `low` differs | yes (Responses SKIP) | pro |
+| B02 | Chat: `thinking.type` disabled with `high` | 200, no reasoning | yes (Responses SKIP) | both models |
+| B03 | Chat: `thinking.type` enabled with `none` | 200, reasoning | yes (Responses SKIP) | both models |
+| B04 | Chat: enabled with `low`; `minimal`; `high` | reasoning; enabled+`minimal` counts like enabled+`low`, enabled+`high` differs | yes (Responses SKIP) | pro |
+| B05 | Responses: `reasoning` omitted; `high`; `low` | reasoning; omitted counts like `high`, `low` differs | yes (Chat SKIP) | pro |
+| T01 | Four lines `function`; four lines `<｜User｜>` | marker request counts more than one prompt token above the plain one | yes | both models |
+| T02 | Four lines `function`; four lines `</think>` | as T01 | yes | both models |
 
 Unless a row names one protocol, the case runs on both: Chat sends
 `reasoning_effort` with `thinking` omitted, and Responses sends
@@ -216,9 +219,81 @@ at least four over four lines. Requiring a difference greater than one keeps a
 margin on both sides, and the comparison stays decisive as long as `function` is
 at most two tokens.
 
-Calibration is a separate, dated step. Run the profile in the 20:00–22:00
-America/Los_Angeles window against both models, then publish a new profile that
-promotes only the gate candidates that passed, with `models`,
-`calibrated_variants` and `calibration_evidence`. Replace each `null` placeholder
-with the observed status or relation in a new case dataset version. This profile
-and its results stay unchanged.
+Calibration is a separate, dated step: run the diagnostic profile against both
+models, then publish a new profile that promotes only what passed, with `models`,
+`calibrated_variants` and `calibration_evidence`. Each `null` placeholder is
+replaced with the observed status or relation in a new case dataset version. The
+diagnostic profile and its results stay unchanged.
+
+## Official effort calibration, December 15
+
+The user cleared one live run of `deepseek-effort-2026-12-15-v1` outside the
+usual 20:00–22:00 America/Los_Angeles window. It was planned at **13:20:28 PST
+on 2026-12-15**, and its artifacts were last written at 13:21:59 PST. It ran
+revision `561b61d` against `https://api.deepseek.com/` for `deepseek-flash`
+(declared `DeepSeek-V4.1-Flash-1214`) and `deepseek-v4-pro` (declared
+`DeepSeek-V4-Pro`). It sent 128 inference requests, 64 per model: 108 HTTP 200,
+8 HTTP 400 and 12 HTTP 422, with no transport or server errors. Evidence
+integrity was verified. The original result was 8 PASS, 58 INCONCLUSIVE and
+10 SKIP, with exit 2 and acceptance INCONCLUSIVE. Raw captures stay private; the
+[content-free record](calibration/official-effort-2026-12-15.json) holds the
+original manifest, profile and dataset hashes and the artifact hashes. It also
+holds per-trial request and evidence hashes, the reported prompt-token counts,
+and the replay results.
+
+Observed prompt tokens (identical on both protocols):
+
+| Requests | `deepseek-flash` | `deepseek-v4-pro` |
+| --- | --- | --- |
+| effort `none`; `thinking.type` disabled | 11; 11 | 11; 11 |
+| `low`, `minimal`, `enabled`+`low`, `enabled`+`minimal` | 37 | 11 |
+| `high`, `medium`, `xhigh`, omitted fields, `enabled`+`high` | 37 | 90 |
+| `max`, `ultra` | 37 | 103 |
+| T01 plain; `<｜User｜>` lines | 37; 49 | 37; 49 |
+| T02 plain; `</think>` lines | 37; 41 | 37; 41 |
+
+Every documented expectation held on both models, with one exception: unknown
+names were rejected with HTTP 422, an unknown-variant deserialization error that
+lists `ultra` among the accepted values, not 400. `ultra` was accepted and
+counted like `max`. The integer `37` and the number `0.5` were rejected with HTTP
+400, a JSON-body parse error; the string `"37"` was rejected with HTTP 422. Both
+special-token spellings counted as text: +12 and +4 tokens over four lines.
+
+`deepseek-flash` counted 37 prompt tokens for every thinking level. On flash, the
+prompt-token comparisons of A03–A05, B01, B04 and B05 are therefore
+INCONCLUSIVE: the discriminating level ties. A06's equality is not decisive
+there either. Other effects of the level remain possible but are not measured.
+
+`deepseek-effort-2026-12-15-v2` keeps the v1 workload and request payloads. The
+catalog changes only the expectations of A06–A10 (dataset `effort-v2`). The
+profile promotes every applicable effort rule within its recorded variant,
+scoped by `models`, `model_releases` and `calibrated_variants`:
+
+- both models: A01, A02, A07–A10, B02, B03, T01 and T02;
+- `deepseek-v4-pro` only: A03–A06, B01, B04 and B05.
+
+A06–A10 are `observed`, not `documented`: these statuses are official behaviour
+that another provider could reasonably differ on. They are promoted because the
+profile targets parity with the official API and the capture covers both models
+and protocols. A06 compares `ultra` with `max` only. That `max` differs from
+`high` comes from A02 and A05 of the same capture (90 versus 103 on pro), which
+is why A06 is pro-only. Adding a `high` sibling would change A06's requests and
+needs a new capture.
+
+The calibration was reproduced by exact-request replay. Every planned request
+equalled the captured request for its endpoint, case and step, and the captured
+responses were served back with zero live calls:
+
+```sh
+uv run python scripts/replay_effort_calibration.py --evidence runs/effort-2026-12-15
+uv run python scripts/replay_effort_calibration.py --evidence runs/effort-2026-12-15 \
+  --endpoint pro --out runs/effort-2026-12-15-replay-v2-pro
+uv run dpv assess runs/effort-2026-12-15-replay-v2-pro \
+  --out runs/effort-2026-12-15-assess-v2-pro --policy strict-contract-v1
+```
+
+The first command must reproduce the record. Under v2 the two-model replay gives
+55 PASS, 11 INCONCLUSIVE (the flash mapping trials) and 10 SKIP, with zero failed
+assertions and exit 2. Under `strict-contract-v1`, acceptance is PASS (exit 0)
+for `deepseek-v4-pro` alone, and INCONCLUSIVE for `deepseek-flash` and for the
+two-model run. A replay directory is new scoring of old exchanges, not a live run.

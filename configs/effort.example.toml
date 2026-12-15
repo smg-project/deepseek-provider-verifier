@@ -1,22 +1,28 @@
 # Opt-in reasoning-effort, thinking-switch and literal special-token checks,
-# written against the DeepSeek API documentation retrieved on 2026-12-15.
-# Outside the bounded core. Every new rule is diagnostic until a dated official
-# capture calibrates it; C01 is the calibrated functional control `dpv verify` needs.
+# written against the DeepSeek API documentation retrieved on 2026-12-15 and
+# calibrated against the official API the same day. Outside the bounded core.
+# Gates apply only within the recorded models, releases and variants; see
+# docs/calibration/official-effort-2026-12-15.json. C01 is the calibrated
+# functional control `dpv verify` needs. The diagnostic profile that was run is
+# deepseek-effort-2026-12-15-v1.
 # Inspect the plan first: `dpv plan --config <this-file> --policy strict-contract-v1`.
 # The key stays in DEEPSEEK_API_KEY; never put it in this file.
 [run]
-profile = "deepseek-effort-2026-12-15-v1"
+profile = "deepseek-effort-2026-12-15-v2"
 suite = "effort"
 protocols = ["chat", "responses"]
 repetitions = 1
 concurrency = 1
 max_attempts_per_endpoint = 69
 retries = 0
-scorer_revision = "effort-v1"
+scorer_revision = "effort-v2"
 
 # Releases are operator declarations read from GET /models on 2026-12-15
-# (deepseek-flash: DeepSeek-V4.1-Flash, badge 1214). Aliases are mutable:
-# recheck GET /models before a run and record what it lists.
+# (deepseek-flash: DeepSeek-V4.1-Flash, badge 1214). Calibrated rules also
+# require these exact release strings. Aliases are mutable: recheck GET /models
+# before a run and record what it lists. For a candidate endpoint, set
+# contract_model to the official alias it claims to match and model_release to
+# the same release string.
 [endpoints.flash]
 base_url = "https://api.deepseek.com"
 api_key_env = "DEEPSEEK_API_KEY"

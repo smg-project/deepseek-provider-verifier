@@ -104,14 +104,16 @@ records both-model results, verifier fixes, and remaining failures. See the
 
 ## Reasoning effort and special-token text
 
-The opt-in `deepseek-effort-2026-12-15-v1` profile checks how a provider handles
-effort names, the thinking switches, and literal special-token spellings,
-against the DeepSeek API documentation retrieved on 2026-12-15. Chat
-`reasoning_effort` and Responses `reasoning.effort` accept `none`, `low`, `high`
-and `max`. `none` disables thinking; `minimal` maps to `low`, and `medium` and
-`xhigh` map to `high`. With the mode fields omitted, thinking is enabled at
-`high`. Chat `thinking.type` takes precedence over `reasoning_effort` for the
-mode. It is not part of the bounded core.
+The opt-in `deepseek-effort-2026-12-15-v2` profile checks how a provider handles
+effort names, the thinking switches, and literal special-token spellings. It
+follows the DeepSeek API documentation retrieved on 2026-12-15 and was calibrated
+against the official API the same day. Chat `reasoning_effort` and Responses
+`reasoning.effort` accept `none`, `low`, `high` and `max`. `none` disables
+thinking; `minimal` maps to `low`, and `medium` and `xhigh` map to `high`. With
+the mode fields omitted, thinking is enabled at `high`. Chat `thinking.type`
+takes precedence over `reasoning_effort` for the mode. The official API also
+accepted the undocumented `ultra` as `max`. It rejected unknown names with 422
+and non-string efforts with 400. The profile is not part of the bounded core.
 
 Cases A01–A10, B01–B05 and T01–T02 send small independent sibling requests and
 compare their status, reasoning presence, and the reported prompt-token counts.
@@ -128,11 +130,18 @@ uv run dpv verify --config configs/effort.example.toml \
 
 Each endpoint has 38 trials (with C01 as the functional control) and at most 69
 requests. Five inapplicable trials send none, so 64 are sent. The run has a
-138-request ceiling and 59,904 output tokens. Every new rule is diagnostic
-until a dated official capture calibrates it, so this run exits 2. Read the
-`SIBLING_*` groups in `runs/effort/summary.md`. Undocumented values (`ultra`,
-`37`, `"37"`, `0.5`) only record observations. See the
-[cases, sources and comparison design](docs/contract-sources.md#reasoning-effort-thinking-switches-and-literal-special-token-text-december-15).
+138-request ceiling and 59,904 output tokens. Gates apply only within the
+[recorded calibration](docs/calibration/official-effort-2026-12-15.json):
+declared model, release string and variant must match. `deepseek-flash` counts
+the same prompt tokens for every thinking level, so the mapping checks A03–A06,
+B01, B04 and B05 are calibrated for `deepseek-v4-pro` only. The exact-request
+replay of the official capture is acceptance PASS for `deepseek-v4-pro`. For
+`deepseek-flash` it is INCONCLUSIVE on those 11 trials, and so is the two-model
+run. To check a candidate against the same scope, set its `contract_model` and
+`model_release` to the official alias and release it claims to match. The
+diagnostic profile that was run, `deepseek-effort-2026-12-15-v1`, is unchanged.
+See the
+[cases, sources, comparison design and calibration](docs/contract-sources.md#reasoning-effort-thinking-switches-and-literal-special-token-text-december-15).
 
 ## Four-request offline fixture example
 

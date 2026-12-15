@@ -210,10 +210,13 @@ outside the canonical result/checkpoint schema. Historical records are unchanged
 
 ## Opt-in effort catalog
 
-`cases/effort.jsonl` (`effort-v1`) holds A01–A10 effort names, B01–B05 thinking
-switches and T01–T02 literal special-token text, loaded only when a preset names
-them. `deepseek-effort-2026-12-15-v1` selects them with C01 as the functional
-control. The table, sources, diagnostic status and calibration procedure are in
+`cases/effort.jsonl` holds A01–A10 effort names, B01–B05 thinking switches and
+T01–T02 literal special-token text, loaded only when a preset names them. A06–A10
+are `effort-v2`: the December 15 official capture replaced their placeholders with
+the observed answers and corrected A07 to 422; the other templates are
+`effort-v1`. `deepseek-effort-2026-12-15-v1` (diagnostic, as run) and
+`deepseek-effort-2026-12-15-v2` (calibrated) select them with C01 as the
+functional control. The table, sources, diagnostic status and calibration procedure are in
 [contract sources](contract-sources.md#reasoning-effort-thinking-switches-and-literal-special-token-text-december-15).
 B01–B04 are Chat-only and B05 is Responses-only; the other protocol keeps a
 visible SKIP template so every selected ID exists for both protocols.
