@@ -17,6 +17,11 @@ from pydantic import (
 
 Protocol = Literal["chat", "responses"]
 Mode = Literal["non_thinking", "thinking"]
+# Request fields a step may state through ``reasoning_controls``.
+REASONING_FIELDS = {
+    "chat": ("thinking", "reasoning_effort"),
+    "responses": ("reasoning",),
+}
 EvidenceStatus = Literal["documented", "observed", "project-policy"]
 RuleMaturity = Literal["diagnostic", "calibrated"]
 ResultStatus = Literal["PASS", "FAIL", "ERROR", "SKIP", "INCONCLUSIVE"]
@@ -222,6 +227,7 @@ class CaseTemplate(Record):
             if len(values) != len(set(values)):
                 raise ValueError(f"case template {label} must be unique")
         _validate_probe(self.steps, self.oracle)
+        _validate_reasoning_controls(self.steps, self.protocol)
         missing = set(self.modes) - set(self.max_output_tokens)
         if missing:
             raise ValueError(f"missing max_output_tokens for modes: {sorted(missing)}")
@@ -253,7 +259,25 @@ class Case(Record):
     @model_validator(mode="after")
     def validate_probe(self) -> Case:
         _validate_probe(self.steps, self.oracle)
+        _validate_reasoning_controls(self.steps, self.protocol)
         return self
+
+
+def _validate_reasoning_controls(steps: list[dict], protocol: str) -> None:
+    """A step's controls replace the runner's mode fields; values stay unchecked."""
+    fields = REASONING_FIELDS[protocol]
+    for step in steps:
+        if "reasoning_controls" not in step:
+            continue
+        controls = step["reasoning_controls"]
+        if not isinstance(controls, dict) or not set(controls) <= set(fields):
+            raise ValueError(
+                f"{protocol} reasoning_controls may only state {', '.join(fields)}"
+            )
+        if set(step.get("request", {})) & set(fields):
+            raise ValueError(
+                "state controlled reasoning fields only in reasoning_controls"
+            )
 
 
 def _validate_probe(steps: list[dict], oracle: dict) -> None:
@@ -261,6 +285,10 @@ def _validate_probe(steps: list[dict], oracle: dict) -> None:
 
     validate_depth_oracle(oracle)
     validate_depth_steps(steps, oracle)
+    if oracle.get("kind") == "sibling_requests":
+        from .sibling_cases import validate_sibling_oracle
+
+        validate_sibling_oracle(steps, oracle)
     for index, step in enumerate(steps):
         if "replay_from" in step:
             source = step["replay_from"]

@@ -50,6 +50,7 @@ def _protocol(case, observations, rules):
         case.oracle.get("status_class")
         or case.oracle.get("status_class_by_mode")
         or case.oracle.get("compatibility")
+        or case.oracle.get("kind") == "sibling_requests"
         or case.template_id in ("C08", "C09")
     )
     if special:

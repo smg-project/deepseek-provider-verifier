@@ -52,6 +52,10 @@ def evaluate_case(
         from .workflows import evaluate_workflow
 
         return evaluate_workflow(case, observations, applicable)
+    if case.oracle.get("kind") == "sibling_requests":
+        from .sibling_cases import evaluate_sibling_requests
+
+        return evaluate_sibling_requests(case, observations, applicable)
     policies = {r.conditions.get("compatibility_policy") for r in applicable} - {None}
     if policies and (
         case.oracle.get("compatibility") or case.template_id in ("C08", "C09")

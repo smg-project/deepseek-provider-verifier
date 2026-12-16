@@ -1,0 +1,109 @@
+{
+  "provenance": "SYNTHETIC. Authored offline on 2026-12-15 for dpv unit tests. Not captured from DeepSeek or any other provider; message text, ids and token counts are placeholders, and tests overwrite the prompt-side token count per sibling.",
+  "chat": {
+    "thinking": {
+      "id": "synthetic-chat-thinking",
+      "object": "chat.completion",
+      "created": 1,
+      "model": "synthetic-fixture-model",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "amber",
+            "reasoning_content": "Synthetic reasoning placeholder."
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 9,
+        "total_tokens": 9,
+        "completion_tokens_details": {"reasoning_tokens": 7}
+      }
+    },
+    "non_thinking": {
+      "id": "synthetic-chat-non-thinking",
+      "object": "chat.completion",
+      "created": 1,
+      "model": "synthetic-fixture-model",
+      "choices": [
+        {
+          "index": 0,
+          "message": {"role": "assistant", "content": "amber"},
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {"prompt_tokens": 0, "completion_tokens": 2, "total_tokens": 2}
+    },
+    "rejected": {
+      "error": {
+        "message": "Synthetic rejection placeholder.",
+        "type": "invalid_request_error",
+        "param": null,
+        "code": "invalid_request_error"
+      }
+    }
+  },
+  "responses": {
+    "thinking": {
+      "id": "synthetic-response-thinking",
+      "object": "response",
+      "status": "completed",
+      "model": "synthetic-fixture-model",
+      "output": [
+        {
+          "id": "synthetic-reasoning",
+          "type": "reasoning",
+          "content": [
+            {"type": "reasoning_text", "text": "Synthetic reasoning placeholder."}
+          ]
+        },
+        {
+          "id": "synthetic-message",
+          "type": "message",
+          "role": "assistant",
+          "status": "completed",
+          "content": [{"type": "output_text", "text": "amber"}]
+        }
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 9,
+        "total_tokens": 9,
+        "output_tokens_details": {"reasoning_tokens": 7}
+      }
+    },
+    "non_thinking": {
+      "id": "synthetic-response-non-thinking",
+      "object": "response",
+      "status": "completed",
+      "model": "synthetic-fixture-model",
+      "output": [
+        {
+          "id": "synthetic-message",
+          "type": "message",
+          "role": "assistant",
+          "status": "completed",
+          "content": [{"type": "output_text", "text": "amber"}]
+        }
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 2,
+        "total_tokens": 2,
+        "output_tokens_details": {"reasoning_tokens": 0}
+      }
+    },
+    "rejected": {
+      "error": {
+        "message": "Synthetic rejection placeholder.",
+        "type": "invalid_request_error",
+        "param": null,
+        "code": "invalid_request_error"
+      }
+    }
+  }
+}
