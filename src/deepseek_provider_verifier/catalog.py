@@ -50,7 +50,8 @@ def load_cases(
         raise ValueError("Unknown catalog protocol")
     names = [f"{p}.jsonl" for p in selected_protocols]
     if case_ids is not None:
-        names.append("compatibility.jsonl")
+        # Opt-in catalogs load only when a preset names their case IDs.
+        names.extend(("compatibility.jsonl", "effort.jsonl"))
     for name in names:
         for line in _resource(name).read_text().splitlines():
             value = json.loads(line)

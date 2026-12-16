@@ -1,0 +1,791 @@
+{
+  "schema_version": 1,
+  "id": "deepseek-effort-2026-12-15-v1",
+  "models": [
+    "deepseek-flash",
+    "deepseek-v4-pro"
+  ],
+  "rules": [
+    {
+      "schema_version": 1,
+      "id": "chat.output.present",
+      "protocol": "chat",
+      "conditions": {
+        "case_ids": [
+          "C01",
+          "C03"
+        ],
+        "mode": "any",
+        "models": [
+          "deepseek-flash",
+          "deepseek-v4-pro"
+        ],
+        "calibrated_variants": [
+          "C01.chat.non_thinking.nonstream",
+          "C01.chat.non_thinking.stream",
+          "C03.chat.thinking.nonstream",
+          "C03.chat.thinking.stream"
+        ],
+        "calibration_evidence": "docs/calibration/official-both-models-2026-09-22.json"
+      },
+      "expectation": "A successful Chat response exposes assistant output in the documented choice shape.",
+      "assertion_id": "chat_output_present",
+      "source_url": "https://api-docs.deepseek.com/api/create-chat-completion/",
+      "source_section": "Responses / 200",
+      "retrieved_at": "2026-09-22T00:18:58Z",
+      "source_sha256": "4c2384d7ad4e5f1929edb922900b2a96546a7e699e8b067d6e82dcb9a330989d",
+      "evidence_status": "documented",
+      "maturity": "calibrated",
+      "gating": true
+    },
+    {
+      "schema_version": 1,
+      "id": "responses.output.present",
+      "protocol": "responses",
+      "conditions": {
+        "case_ids": [
+          "C01",
+          "C03"
+        ],
+        "mode": "any",
+        "models": [
+          "deepseek-flash",
+          "deepseek-v4-pro"
+        ],
+        "calibrated_variants": [
+          "C01.responses.non_thinking.nonstream",
+          "C01.responses.non_thinking.stream",
+          "C03.responses.thinking.nonstream",
+          "C03.responses.thinking.stream"
+        ],
+        "calibration_evidence": "docs/calibration/official-both-models-2026-09-22.json"
+      },
+      "expectation": "A successful Responses result exposes typed output items.",
+      "assertion_id": "responses_output_present",
+      "source_url": "https://api-docs.deepseek.com/api/create-response/",
+      "source_section": "Responses / 200",
+      "retrieved_at": "2026-09-22T00:18:58Z",
+      "source_sha256": "5654c002d08e81b7f366568f988ed19c2f97f7c90118aa24e00a47a922faa3c8",
+      "evidence_status": "documented",
+      "maturity": "calibrated",
+      "gating": true
+    },
+    {
+      "schema_version": 1,
+      "id": "chat.effort.a01",
+      "protocol": "chat",
+      "conditions": {
+        "case_ids": [
+          "A01"
+        ],
+        "gate_candidate": true
+      },
+      "expectation": "reasoning_effort none, with thinking omitted, selects non-thinking mode: no reasoning, and the same prompt tokens as thinking.type disabled.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://api-docs.deepseek.com/api/create-chat-completion/",
+      "source_section": "Request body / thinking and reasoning_effort",
+      "retrieved_at": "2026-12-15T19:15:04Z",
+      "source_sha256": "a40f8c9701a56eb6d35a0ed22fdf38b63b695db8afc139bfb337dc8a414ea2a1",
+      "evidence_status": "documented",
+      "maturity": "diagnostic",
+      "gating": false
+    },
+    {
+      "schema_version": 1,
+      "id": "chat.effort.a02",
+      "protocol": "chat",
+      "conditions": {
+        "case_ids": [
+          "A02"
+        ],
+        "gate_candidate": true
+      },
+      "expectation": "low, high and max are accepted and enable thinking mode.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://api-docs.deepseek.com/api/create-chat-completion/",
+      "source_section": "Request body / thinking and reasoning_effort",
+      "retrieved_at": "2026-12-15T19:15:04Z",
+      "source_sha256": "a40f8c9701a56eb6d35a0ed22fdf38b63b695db8afc139bfb337dc8a414ea2a1",
+      "evidence_status": "documented",
+      "maturity": "diagnostic",
+      "gating": false
+    },
+    {
+      "schema_version": 1,
+      "id": "chat.effort.a03",
+      "protocol": "chat",
+      "conditions": {
+        "case_ids": [
+          "A03"
+        ],
+        "gate_candidate": true
+      },
+      "expectation": "minimal is accepted, enables thinking and counts the same prompt tokens as low; high must count differently for the comparison to be decisive.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://api-docs.deepseek.com/api/create-chat-completion/",
+      "source_section": "Request body / thinking and reasoning_effort",
+      "retrieved_at": "2026-12-15T19:15:04Z",
+      "source_sha256": "a40f8c9701a56eb6d35a0ed22fdf38b63b695db8afc139bfb337dc8a414ea2a1",
+      "evidence_status": "documented",
+      "maturity": "diagnostic",
+      "gating": false
+    },
+    {
+      "schema_version": 1,
+      "id": "chat.effort.a04",
+      "protocol": "chat",
+      "conditions": {
+        "case_ids": [
+          "A04"
+        ],
+        "gate_candidate": true
+      },
+      "expectation": "medium is accepted, enables thinking and counts the same prompt tokens as high; low must count differently for the comparison to be decisive.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://api-docs.deepseek.com/api/create-chat-completion/",
+      "source_section": "Request body / thinking and reasoning_effort",
+      "retrieved_at": "2026-12-15T19:15:04Z",
+      "source_sha256": "a40f8c9701a56eb6d35a0ed22fdf38b63b695db8afc139bfb337dc8a414ea2a1",
+      "evidence_status": "documented",
+      "maturity": "diagnostic",
+      "gating": false
+    },
+    {
+      "schema_version": 1,
+      "id": "chat.effort.a05",
+      "protocol": "chat",
+      "conditions": {
+        "case_ids": [
+          "A05"
+        ],
+        "gate_candidate": true
+      },
+      "expectation": "xhigh is accepted, enables thinking and counts the same prompt tokens as high; max must count differently for the comparison to be decisive.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://api-docs.deepseek.com/api/create-chat-completion/",
+      "source_section": "Request body / thinking and reasoning_effort",
+      "retrieved_at": "2026-12-15T19:15:04Z",
+      "source_sha256": "a40f8c9701a56eb6d35a0ed22fdf38b63b695db8afc139bfb337dc8a414ea2a1",
+      "evidence_status": "documented",
+      "maturity": "diagnostic",
+      "gating": false
+    },
+    {
+      "schema_version": 1,
+      "id": "chat.effort.a06",
+      "protocol": "chat",
+      "conditions": {
+        "case_ids": [
+          "A06"
+        ],
+        "gate_candidate": false
+      },
+      "expectation": "ultra is not a documented value. Calibration records its HTTP status, reasoning presence and prompt tokens relative to max.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://api-docs.deepseek.com/api/create-chat-completion/",
+      "source_section": "Request body / thinking and reasoning_effort",
+      "retrieved_at": "2026-12-15T19:15:04Z",
+      "source_sha256": "a40f8c9701a56eb6d35a0ed22fdf38b63b695db8afc139bfb337dc8a414ea2a1",
+      "evidence_status": "documented",
+      "maturity": "diagnostic",
+      "gating": false
+    },
+    {
+      "schema_version": 1,
+      "id": "chat.effort.a07",
+      "protocol": "chat",
+      "conditions": {
+        "case_ids": [
+          "A07"
+        ],
+        "gate_candidate": true
+      },
+      "expectation": "Effort names outside the documented values and aliases (turbo, HIGH) are rejected with HTTP 400.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://api-docs.deepseek.com/api/create-chat-completion/",
+      "source_section": "Request body / thinking and reasoning_effort",
+      "retrieved_at": "2026-12-15T19:15:04Z",
+      "source_sha256": "a40f8c9701a56eb6d35a0ed22fdf38b63b695db8afc139bfb337dc8a414ea2a1",
+      "evidence_status": "documented",
+      "maturity": "diagnostic",
+      "gating": false
+    },
+    {
+      "schema_version": 1,
+      "id": "chat.effort.a08",
+      "protocol": "chat",
+      "conditions": {
+        "case_ids": [
+          "A08"
+        ],
+        "gate_candidate": false
+      },
+      "expectation": "The integer 37 is not a documented value. Calibration records its HTTP status and reasoning presence.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://api-docs.deepseek.com/api/create-chat-completion/",
+      "source_section": "Request body / thinking and reasoning_effort",
+      "retrieved_at": "2026-12-15T19:15:04Z",
+      "source_sha256": "a40f8c9701a56eb6d35a0ed22fdf38b63b695db8afc139bfb337dc8a414ea2a1",
+      "evidence_status": "documented",
+      "maturity": "diagnostic",
+      "gating": false
+    },
+    {
+      "schema_version": 1,
+      "id": "chat.effort.a09",
+      "protocol": "chat",
+      "conditions": {
+        "case_ids": [
+          "A09"
+        ],
+        "gate_candidate": false
+      },
+      "expectation": "The string \"37\" is not a documented value. Calibration records its HTTP status and reasoning presence.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://api-docs.deepseek.com/api/create-chat-completion/",
+      "source_section": "Request body / thinking and reasoning_effort",
+      "retrieved_at": "2026-12-15T19:15:04Z",
+      "source_sha256": "a40f8c9701a56eb6d35a0ed22fdf38b63b695db8afc139bfb337dc8a414ea2a1",
+      "evidence_status": "documented",
+      "maturity": "diagnostic",
+      "gating": false
+    },
+    {
+      "schema_version": 1,
+      "id": "chat.effort.a10",
+      "protocol": "chat",
+      "conditions": {
+        "case_ids": [
+          "A10"
+        ],
+        "gate_candidate": false
+      },
+      "expectation": "The number 0.5 is not a documented value. Calibration records its HTTP status and reasoning presence.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://api-docs.deepseek.com/api/create-chat-completion/",
+      "source_section": "Request body / thinking and reasoning_effort",
+      "retrieved_at": "2026-12-15T19:15:04Z",
+      "source_sha256": "a40f8c9701a56eb6d35a0ed22fdf38b63b695db8afc139bfb337dc8a414ea2a1",
+      "evidence_status": "documented",
+      "maturity": "diagnostic",
+      "gating": false
+    },
+    {
+      "schema_version": 1,
+      "id": "chat.effort.b01",
+      "protocol": "chat",
+      "conditions": {
+        "case_ids": [
+          "B01"
+        ],
+        "gate_candidate": true
+      },
+      "expectation": "With thinking and reasoning_effort omitted, thinking is enabled at the default effort high: reasoning present and the same prompt tokens as reasoning_effort high; low must count differently.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://api-docs.deepseek.com/api/create-chat-completion/",
+      "source_section": "Request body / thinking and reasoning_effort",
+      "retrieved_at": "2026-12-15T19:15:04Z",
+      "source_sha256": "a40f8c9701a56eb6d35a0ed22fdf38b63b695db8afc139bfb337dc8a414ea2a1",
+      "evidence_status": "documented",
+      "maturity": "diagnostic",
+      "gating": false
+    },
+    {
+      "schema_version": 1,
+      "id": "chat.effort.b02",
+      "protocol": "chat",
+      "conditions": {
+        "case_ids": [
+          "B02"
+        ],
+        "gate_candidate": true
+      },
+      "expectation": "thinking.type disabled takes precedence over reasoning_effort high for the mode: no reasoning.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://api-docs.deepseek.com/api/create-chat-completion/",
+      "source_section": "Request body / thinking and reasoning_effort",
+      "retrieved_at": "2026-12-15T19:15:04Z",
+      "source_sha256": "a40f8c9701a56eb6d35a0ed22fdf38b63b695db8afc139bfb337dc8a414ea2a1",
+      "evidence_status": "documented",
+      "maturity": "diagnostic",
+      "gating": false
+    },
+    {
+      "schema_version": 1,
+      "id": "chat.effort.b03",
+      "protocol": "chat",
+      "conditions": {
+        "case_ids": [
+          "B03"
+        ],
+        "gate_candidate": true
+      },
+      "expectation": "thinking.type enabled takes precedence over reasoning_effort none for the mode: reasoning present.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://api-docs.deepseek.com/api/create-chat-completion/",
+      "source_section": "Request body / thinking and reasoning_effort",
+      "retrieved_at": "2026-12-15T19:15:04Z",
+      "source_sha256": "a40f8c9701a56eb6d35a0ed22fdf38b63b695db8afc139bfb337dc8a414ea2a1",
+      "evidence_status": "documented",
+      "maturity": "diagnostic",
+      "gating": false
+    },
+    {
+      "schema_version": 1,
+      "id": "chat.effort.b04",
+      "protocol": "chat",
+      "conditions": {
+        "case_ids": [
+          "B04"
+        ],
+        "gate_candidate": true
+      },
+      "expectation": "thinking.type enabled with reasoning_effort minimal thinks at low: reasoning present and the same prompt tokens as enabled with low; enabled with high must count differently.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://api-docs.deepseek.com/api/create-chat-completion/",
+      "source_section": "Request body / thinking and reasoning_effort",
+      "retrieved_at": "2026-12-15T19:15:04Z",
+      "source_sha256": "a40f8c9701a56eb6d35a0ed22fdf38b63b695db8afc139bfb337dc8a414ea2a1",
+      "evidence_status": "documented",
+      "maturity": "diagnostic",
+      "gating": false
+    },
+    {
+      "schema_version": 1,
+      "id": "chat.effort.b05",
+      "protocol": "chat",
+      "conditions": {
+        "case_ids": [
+          "B05"
+        ],
+        "gate_candidate": false
+      },
+      "expectation": "Outside Chat scope: an omitted Responses reasoning object. Chat with both mode fields omitted is B01.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://api-docs.deepseek.com/api/create-chat-completion/",
+      "source_section": "Request body / thinking and reasoning_effort",
+      "retrieved_at": "2026-12-15T19:15:04Z",
+      "source_sha256": "a40f8c9701a56eb6d35a0ed22fdf38b63b695db8afc139bfb337dc8a414ea2a1",
+      "evidence_status": "documented",
+      "maturity": "diagnostic",
+      "gating": false
+    },
+    {
+      "schema_version": 1,
+      "id": "chat.effort.t01",
+      "protocol": "chat",
+      "conditions": {
+        "case_ids": [
+          "T01"
+        ],
+        "gate_candidate": true
+      },
+      "expectation": "User text containing the fullwidth-bar spelling <\uff5cUser\uff5c> is literal text: four occurrences count more than one prompt token above four same-length plain words.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://github.com/smg-project/deepseek-provider-verifier",
+      "source_section": "docs/contract-sources.md (literal special-token text)",
+      "retrieved_at": "2026-12-15T19:40:00Z",
+      "source_sha256": null,
+      "evidence_status": "project-policy",
+      "maturity": "diagnostic",
+      "gating": false
+    },
+    {
+      "schema_version": 1,
+      "id": "chat.effort.t02",
+      "protocol": "chat",
+      "conditions": {
+        "case_ids": [
+          "T02"
+        ],
+        "gate_candidate": true
+      },
+      "expectation": "User text containing </think> is literal text: four occurrences count more than one prompt token above four same-length plain words.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://github.com/smg-project/deepseek-provider-verifier",
+      "source_section": "docs/contract-sources.md (literal special-token text)",
+      "retrieved_at": "2026-12-15T19:40:00Z",
+      "source_sha256": null,
+      "evidence_status": "project-policy",
+      "maturity": "diagnostic",
+      "gating": false
+    },
+    {
+      "schema_version": 1,
+      "id": "responses.effort.a01",
+      "protocol": "responses",
+      "conditions": {
+        "case_ids": [
+          "A01"
+        ],
+        "gate_candidate": true
+      },
+      "expectation": "reasoning.effort none selects non-thinking mode: no reasoning.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://api-docs.deepseek.com/api/create-response/",
+      "source_section": "Request body / reasoning.effort",
+      "retrieved_at": "2026-12-15T19:15:04Z",
+      "source_sha256": "364d945ec47f08b86f216eedf9627cb7c3393d71591dfeabbf55f122b75d8fd0",
+      "evidence_status": "documented",
+      "maturity": "diagnostic",
+      "gating": false
+    },
+    {
+      "schema_version": 1,
+      "id": "responses.effort.a02",
+      "protocol": "responses",
+      "conditions": {
+        "case_ids": [
+          "A02"
+        ],
+        "gate_candidate": true
+      },
+      "expectation": "low, high and max are accepted and enable thinking mode.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://api-docs.deepseek.com/api/create-response/",
+      "source_section": "Request body / reasoning.effort",
+      "retrieved_at": "2026-12-15T19:15:04Z",
+      "source_sha256": "364d945ec47f08b86f216eedf9627cb7c3393d71591dfeabbf55f122b75d8fd0",
+      "evidence_status": "documented",
+      "maturity": "diagnostic",
+      "gating": false
+    },
+    {
+      "schema_version": 1,
+      "id": "responses.effort.a03",
+      "protocol": "responses",
+      "conditions": {
+        "case_ids": [
+          "A03"
+        ],
+        "gate_candidate": true
+      },
+      "expectation": "minimal is accepted, enables thinking and counts the same prompt tokens as low; high must count differently for the comparison to be decisive.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://api-docs.deepseek.com/api/create-response/",
+      "source_section": "Request body / reasoning.effort",
+      "retrieved_at": "2026-12-15T19:15:04Z",
+      "source_sha256": "364d945ec47f08b86f216eedf9627cb7c3393d71591dfeabbf55f122b75d8fd0",
+      "evidence_status": "documented",
+      "maturity": "diagnostic",
+      "gating": false
+    },
+    {
+      "schema_version": 1,
+      "id": "responses.effort.a04",
+      "protocol": "responses",
+      "conditions": {
+        "case_ids": [
+          "A04"
+        ],
+        "gate_candidate": true
+      },
+      "expectation": "medium is accepted, enables thinking and counts the same prompt tokens as high; low must count differently for the comparison to be decisive.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://api-docs.deepseek.com/api/create-response/",
+      "source_section": "Request body / reasoning.effort",
+      "retrieved_at": "2026-12-15T19:15:04Z",
+      "source_sha256": "364d945ec47f08b86f216eedf9627cb7c3393d71591dfeabbf55f122b75d8fd0",
+      "evidence_status": "documented",
+      "maturity": "diagnostic",
+      "gating": false
+    },
+    {
+      "schema_version": 1,
+      "id": "responses.effort.a05",
+      "protocol": "responses",
+      "conditions": {
+        "case_ids": [
+          "A05"
+        ],
+        "gate_candidate": true
+      },
+      "expectation": "xhigh is accepted, enables thinking and counts the same prompt tokens as high; max must count differently for the comparison to be decisive.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://api-docs.deepseek.com/api/create-response/",
+      "source_section": "Request body / reasoning.effort",
+      "retrieved_at": "2026-12-15T19:15:04Z",
+      "source_sha256": "364d945ec47f08b86f216eedf9627cb7c3393d71591dfeabbf55f122b75d8fd0",
+      "evidence_status": "documented",
+      "maturity": "diagnostic",
+      "gating": false
+    },
+    {
+      "schema_version": 1,
+      "id": "responses.effort.a06",
+      "protocol": "responses",
+      "conditions": {
+        "case_ids": [
+          "A06"
+        ],
+        "gate_candidate": false
+      },
+      "expectation": "ultra is not a documented value. Calibration records its HTTP status, reasoning presence and prompt tokens relative to max.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://api-docs.deepseek.com/api/create-response/",
+      "source_section": "Request body / reasoning.effort",
+      "retrieved_at": "2026-12-15T19:15:04Z",
+      "source_sha256": "364d945ec47f08b86f216eedf9627cb7c3393d71591dfeabbf55f122b75d8fd0",
+      "evidence_status": "documented",
+      "maturity": "diagnostic",
+      "gating": false
+    },
+    {
+      "schema_version": 1,
+      "id": "responses.effort.a07",
+      "protocol": "responses",
+      "conditions": {
+        "case_ids": [
+          "A07"
+        ],
+        "gate_candidate": true
+      },
+      "expectation": "Effort names outside the documented values and aliases (turbo, HIGH) are rejected with HTTP 400.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://api-docs.deepseek.com/api/create-response/",
+      "source_section": "Request body / reasoning.effort",
+      "retrieved_at": "2026-12-15T19:15:04Z",
+      "source_sha256": "364d945ec47f08b86f216eedf9627cb7c3393d71591dfeabbf55f122b75d8fd0",
+      "evidence_status": "documented",
+      "maturity": "diagnostic",
+      "gating": false
+    },
+    {
+      "schema_version": 1,
+      "id": "responses.effort.a08",
+      "protocol": "responses",
+      "conditions": {
+        "case_ids": [
+          "A08"
+        ],
+        "gate_candidate": false
+      },
+      "expectation": "The integer 37 is not a documented value. Calibration records its HTTP status and reasoning presence.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://api-docs.deepseek.com/api/create-response/",
+      "source_section": "Request body / reasoning.effort",
+      "retrieved_at": "2026-12-15T19:15:04Z",
+      "source_sha256": "364d945ec47f08b86f216eedf9627cb7c3393d71591dfeabbf55f122b75d8fd0",
+      "evidence_status": "documented",
+      "maturity": "diagnostic",
+      "gating": false
+    },
+    {
+      "schema_version": 1,
+      "id": "responses.effort.a09",
+      "protocol": "responses",
+      "conditions": {
+        "case_ids": [
+          "A09"
+        ],
+        "gate_candidate": false
+      },
+      "expectation": "The string \"37\" is not a documented value. Calibration records its HTTP status and reasoning presence.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://api-docs.deepseek.com/api/create-response/",
+      "source_section": "Request body / reasoning.effort",
+      "retrieved_at": "2026-12-15T19:15:04Z",
+      "source_sha256": "364d945ec47f08b86f216eedf9627cb7c3393d71591dfeabbf55f122b75d8fd0",
+      "evidence_status": "documented",
+      "maturity": "diagnostic",
+      "gating": false
+    },
+    {
+      "schema_version": 1,
+      "id": "responses.effort.a10",
+      "protocol": "responses",
+      "conditions": {
+        "case_ids": [
+          "A10"
+        ],
+        "gate_candidate": false
+      },
+      "expectation": "The number 0.5 is not a documented value. Calibration records its HTTP status and reasoning presence.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://api-docs.deepseek.com/api/create-response/",
+      "source_section": "Request body / reasoning.effort",
+      "retrieved_at": "2026-12-15T19:15:04Z",
+      "source_sha256": "364d945ec47f08b86f216eedf9627cb7c3393d71591dfeabbf55f122b75d8fd0",
+      "evidence_status": "documented",
+      "maturity": "diagnostic",
+      "gating": false
+    },
+    {
+      "schema_version": 1,
+      "id": "responses.effort.b01",
+      "protocol": "responses",
+      "conditions": {
+        "case_ids": [
+          "B01"
+        ],
+        "gate_candidate": false
+      },
+      "expectation": "Outside Responses scope: both Chat mode fields omitted. Responses with reasoning omitted is B05.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://api-docs.deepseek.com/api/create-response/",
+      "source_section": "Request body / reasoning.effort",
+      "retrieved_at": "2026-12-15T19:15:04Z",
+      "source_sha256": "364d945ec47f08b86f216eedf9627cb7c3393d71591dfeabbf55f122b75d8fd0",
+      "evidence_status": "documented",
+      "maturity": "diagnostic",
+      "gating": false
+    },
+    {
+      "schema_version": 1,
+      "id": "responses.effort.b02",
+      "protocol": "responses",
+      "conditions": {
+        "case_ids": [
+          "B02"
+        ],
+        "gate_candidate": false
+      },
+      "expectation": "Outside Responses scope: the thinking object is a Chat Completions field.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://api-docs.deepseek.com/api/create-response/",
+      "source_section": "Request body / reasoning.effort",
+      "retrieved_at": "2026-12-15T19:15:04Z",
+      "source_sha256": "364d945ec47f08b86f216eedf9627cb7c3393d71591dfeabbf55f122b75d8fd0",
+      "evidence_status": "documented",
+      "maturity": "diagnostic",
+      "gating": false
+    },
+    {
+      "schema_version": 1,
+      "id": "responses.effort.b03",
+      "protocol": "responses",
+      "conditions": {
+        "case_ids": [
+          "B03"
+        ],
+        "gate_candidate": false
+      },
+      "expectation": "Outside Responses scope: the thinking object is a Chat Completions field.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://api-docs.deepseek.com/api/create-response/",
+      "source_section": "Request body / reasoning.effort",
+      "retrieved_at": "2026-12-15T19:15:04Z",
+      "source_sha256": "364d945ec47f08b86f216eedf9627cb7c3393d71591dfeabbf55f122b75d8fd0",
+      "evidence_status": "documented",
+      "maturity": "diagnostic",
+      "gating": false
+    },
+    {
+      "schema_version": 1,
+      "id": "responses.effort.b04",
+      "protocol": "responses",
+      "conditions": {
+        "case_ids": [
+          "B04"
+        ],
+        "gate_candidate": false
+      },
+      "expectation": "Outside Responses scope: the thinking object is a Chat Completions field.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://api-docs.deepseek.com/api/create-response/",
+      "source_section": "Request body / reasoning.effort",
+      "retrieved_at": "2026-12-15T19:15:04Z",
+      "source_sha256": "364d945ec47f08b86f216eedf9627cb7c3393d71591dfeabbf55f122b75d8fd0",
+      "evidence_status": "documented",
+      "maturity": "diagnostic",
+      "gating": false
+    },
+    {
+      "schema_version": 1,
+      "id": "responses.effort.b05",
+      "protocol": "responses",
+      "conditions": {
+        "case_ids": [
+          "B05"
+        ],
+        "gate_candidate": true
+      },
+      "expectation": "With reasoning omitted, thinking is enabled by default at the listed default level high: reasoning present and the same input tokens as effort high; low must count differently.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://api-docs.deepseek.com/api/create-response/",
+      "source_section": "Request body / reasoning.effort; GET /models effort.default_level",
+      "retrieved_at": "2026-12-15T19:15:04Z",
+      "source_sha256": "364d945ec47f08b86f216eedf9627cb7c3393d71591dfeabbf55f122b75d8fd0",
+      "evidence_status": "documented",
+      "maturity": "diagnostic",
+      "gating": false
+    },
+    {
+      "schema_version": 1,
+      "id": "responses.effort.t01",
+      "protocol": "responses",
+      "conditions": {
+        "case_ids": [
+          "T01"
+        ],
+        "gate_candidate": true
+      },
+      "expectation": "User text containing the fullwidth-bar spelling <\uff5cUser\uff5c> is literal text: four occurrences count more than one prompt token above four same-length plain words.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://github.com/smg-project/deepseek-provider-verifier",
+      "source_section": "docs/contract-sources.md (literal special-token text)",
+      "retrieved_at": "2026-12-15T19:40:00Z",
+      "source_sha256": null,
+      "evidence_status": "project-policy",
+      "maturity": "diagnostic",
+      "gating": false
+    },
+    {
+      "schema_version": 1,
+      "id": "responses.effort.t02",
+      "protocol": "responses",
+      "conditions": {
+        "case_ids": [
+          "T02"
+        ],
+        "gate_candidate": true
+      },
+      "expectation": "User text containing </think> is literal text: four occurrences count more than one prompt token above four same-length plain words.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://github.com/smg-project/deepseek-provider-verifier",
+      "source_section": "docs/contract-sources.md (literal special-token text)",
+      "retrieved_at": "2026-12-15T19:40:00Z",
+      "source_sha256": null,
+      "evidence_status": "project-policy",
+      "maturity": "diagnostic",
+      "gating": false
+    }
+  ],
+  "presets": {
+    "effort": {
+      "schema_version": 1,
+      "max_requests_per_protocol": 36,
+      "max_requests_per_endpoint": 69,
+      "max_total_requests": 138,
+      "max_requests_per_conversation": 3,
+      "max_retries": 0,
+      "concurrency": 1,
+      "case_deadline_seconds": 300,
+      "mode_max_output_tokens": {
+        "non_thinking": 512,
+        "thinking": 512
+      },
+      "case_ids": [
+        "C01",
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "T01",
+        "T02"
+      ],
+      "attached_assertion_case_ids": []
+    }
+  }
+}

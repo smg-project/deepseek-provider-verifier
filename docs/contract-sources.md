@@ -135,3 +135,90 @@ only an HTTPX mock transport, rejects any request/result mismatch, and checks
 that source files are unchanged afterward. Script success means the stored
 calibration was reproduced; its reported verifier exit code remains 2. Raw
 captures stay private and are not included in the repository or release.
+
+## Reasoning effort, thinking switches and literal special-token text, December 15
+
+`deepseek-effort-2026-12-15-v1` is an opt-in profile for the effort names, the
+Chat thinking switch and literal special-token spellings. It is outside the
+bounded core. Its sources are the Chat Completions and Responses references and
+the model listing, retrieved on **2026-12-15 at 11:15 PST**; the
+[bounded capture](sources/deepseek-effort-2026-12-15.md) records page hashes and
+hashed excerpts. In summary:
+
+- Chat `reasoning_effort` and Responses `reasoning.effort` take `none`, `low`,
+  `high` or `max`. `none` disables thinking; the other three enable it.
+  `minimal` is accepted and mapped to `low`; `medium` and `xhigh` are accepted
+  and mapped to `high`. The Chat default effort is `high`.
+- Chat `thinking`: when omitted or null, the mode follows `reasoning_effort`; if
+  that is also omitted, thinking is enabled. When given, `thinking.type`
+  (`enabled` or `disabled`) takes precedence over `reasoning_effort` for the mode.
+- Responses: if `reasoning.effort` is not set, thinking is enabled by default.
+- `GET /models` lists `deepseek-flash` (DeepSeek-V4.1-Flash, badge `1214`) and
+  `deepseek-v4-pro` (DeepSeek-V4-Pro), both with supported levels `low`, `high`,
+  `max` and default level `high`.
+
+**Every new rule is diagnostic and non-gating.** No live capture exists for this
+workload, and a rule becomes a gate only with calibration evidence for the exact
+model and variant. Each rule records `conditions.gate_candidate`: `true` where
+the expected outcome is documented (or, for T01/T02, project policy), `false`
+where the official answer is not documented. C01 is included unchanged as the
+functional control that `dpv verify` requires; its two rules keep their
+September 22 calibration for both models.
+
+| ID | Sibling requests, in order | Assertions | Gate candidate |
+| --- | --- | --- | --- |
+| A01 | Chat: effort `none`; `thinking.type` disabled. Responses: effort `none` | 200, no reasoning; Chat prompt tokens equal | yes |
+| A02 | `low`, `high`, `max` | 200 and reasoning for each | yes |
+| A03 | `low`, `minimal`, `high` | 200 and reasoning; `minimal` counts like `low`, decisive only if `high` differs | yes |
+| A04 | `high`, `medium`, `low` | as A03: `medium` counts like `high`, `low` differs | yes |
+| A05 | `high`, `xhigh`, `max` | as A03: `xhigh` counts like `high`, `max` differs | yes |
+| A06 | `ultra`, `max` | status, reasoning and `ultra` vs `max` recorded for calibration | no |
+| A07 | `turbo`, `HIGH` | HTTP 400 for each | yes |
+| A08 | integer `37` | status and reasoning recorded for calibration | no |
+| A09 | string `"37"` | status and reasoning recorded for calibration | no |
+| A10 | number `0.5` | status and reasoning recorded for calibration | no |
+| B01 | Chat: both mode fields omitted; `high`; `low` | reasoning; omitted counts like `high`, `low` differs | yes (Responses SKIP) |
+| B02 | Chat: `thinking.type` disabled with `high` | 200, no reasoning | yes (Responses SKIP) |
+| B03 | Chat: `thinking.type` enabled with `none` | 200, reasoning | yes (Responses SKIP) |
+| B04 | Chat: enabled with `low`; `minimal`; `high` | reasoning; enabled+`minimal` counts like enabled+`low`, enabled+`high` differs | yes (Responses SKIP) |
+| B05 | Responses: `reasoning` omitted; `high`; `low` | reasoning; omitted counts like `high`, `low` differs | yes (Chat SKIP) |
+| T01 | Four lines `function`; four lines `<｜User｜>` | marker request counts more than one prompt token above the plain one | yes |
+| T02 | Four lines `function`; four lines `</think>` | as T01 | yes |
+
+Unless a row names one protocol, the case runs on both: Chat sends
+`reasoning_effort` with `thinking` omitted, and Responses sends
+`reasoning.effort`. A01 on Responses has no thinking-object sibling. T01/T02
+state no controls, so they use the case mode's ordinary non-thinking fields.
+
+Each step states its mode fields in `reasoning_controls`, which the runner sends
+exactly, omitting unstated ones; values are not validated, so undocumented values
+can be probed. A `sibling_requests` case sends each step as an independent
+one-message request and continues after a 4xx. Comparisons use the reported
+`usage.prompt_tokens` (Chat) or `usage.input_tokens` (Responses), so no tokenizer
+is needed. An equality is decisive only when the named discriminating sibling
+counts differently; if, for example, `low` and `high` render to the same count on
+a model, A03 cannot tell `minimal`→`low` from `minimal`→`high` and stays
+INCONCLUSIVE. A `null` status, reasoning or relation is a calibration placeholder
+with a `pending` note: the observation is recorded as INCONCLUSIVE and never
+fails.
+
+T01/T02 compare the marker with a same-length plain word instead of removing it.
+Removing a marker also changes how the neighbouring newlines merge, so one control
+token can still raise the count by two. Here only four lines differ, and each
+sits between newlines. DeepSeek's byte-level BPE pre-tokenizer splits letter
+runs from punctuation runs, so literal `<｜User｜>` is at least three pieces
+(`<｜`, `User`, `｜>`) and literal `</think>` at least three (`</`, `think`, `>`),
+each line including its newline in the last piece. A plain line is `function`
+and a newline, two tokens if `function` is one token as expected for a
+code-trained vocabulary. A control-token reading costs the same two tokens per
+line, a difference of zero; a literal reading costs at least one more per line,
+at least four over four lines. Requiring a difference greater than one keeps a
+margin on both sides, and the comparison stays decisive as long as `function` is
+at most two tokens.
+
+Calibration is a separate, dated step. Run the profile in the 20:00–22:00
+America/Los_Angeles window against both models, then publish a new profile that
+promotes only the gate candidates that passed, with `models`,
+`calibrated_variants` and `calibration_evidence`. Replace each `null` placeholder
+with the observed status or relation in a new case dataset version. This profile
+and its results stay unchanged.
