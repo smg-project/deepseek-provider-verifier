@@ -1,0 +1,1098 @@
+{
+  "schema_version": 1,
+  "purpose": "Scoped official calibration of the vision profile: exact-request offline replay of one live capture, plus 100 repetitions of the answer cases on the official API; no quality or model identity certification",
+  "profile": "deepseek-vision-2026-12-21-v2",
+  "profile_hash": "7289407e2280418259d7d247c0107bfa3f1184e135946d24ed685d50ccbdd06b",
+  "dataset_hash": "fa0335b02577bf56d733ddb6fbffdc6f15d2cd820d5cc476ae712e5486245512",
+  "endpoints": {
+    "flash": {
+      "model": "deepseek-flash",
+      "model_release": "DeepSeek-V4.1-Flash-1214"
+    }
+  },
+  "live_session": {
+    "runner_revision": "210c477c28e48e3dad8ec79ca7080d933529afce",
+    "scorer_revision": "vision-v1",
+    "planned_at": "2026-12-21T17:14:53.222783Z",
+    "window": "2026-12-21 09:14:53-09:15:29 PST (plan to last artifact)",
+    "authorization": "Outside the AGENTS.md 20:00-22:00 America/Los_Angeles window, explicitly cleared by the user for this run",
+    "base_url": "https://api.deepseek.com/",
+    "inference_requests": 48,
+    "http_statuses": {
+      "200": 46,
+      "400": 2
+    },
+    "metadata_requests": 1
+  },
+  "repeat_session": {
+    "runner_revision": "210c477c28e48e3dad8ec79ca7080d933529afce",
+    "window": "2026-12-21 11:54:41-12:42:53 PST (plan to last artifact)",
+    "authorization": "Outside the AGENTS.md 20:00-22:00 America/Los_Angeles window, explicitly cleared by the user for this run",
+    "base_url": "https://api.deepseek.com/",
+    "metadata_requests": 1,
+    "planned_at": "2026-12-21T19:54:41.660510Z",
+    "repetitions": 100,
+    "case_ids": [
+      "V01",
+      "V02",
+      "V03",
+      "V04",
+      "V05",
+      "V09"
+    ],
+    "measurement_profile": "deepseek-vision-2026-12-21-v1 with the vision preset narrowed to these cases and its request, retry and concurrency budgets raised; rules and cases unchanged",
+    "actual_concurrency": 1,
+    "retry_budget": 1,
+    "retried_requests": 0,
+    "inference_requests": 2600,
+    "http_statuses": {
+      "200": 2600
+    },
+    "agreement": "a repetition agrees when it completed and every assertion passed",
+    "variants": {
+      "V01.chat.non_thinking.nonstream": {
+        "trials": 100,
+        "agreed": 100,
+        "disagreed": 0,
+        "other": 0,
+        "wilson_95": [
+          0.963,
+          1.0
+        ]
+      },
+      "V01.chat.non_thinking.stream": {
+        "trials": 100,
+        "agreed": 100,
+        "disagreed": 0,
+        "other": 0,
+        "wilson_95": [
+          0.963,
+          1.0
+        ]
+      },
+      "V01.chat.thinking.nonstream": {
+        "trials": 100,
+        "agreed": 100,
+        "disagreed": 0,
+        "other": 0,
+        "wilson_95": [
+          0.963,
+          1.0
+        ]
+      },
+      "V01.chat.thinking.stream": {
+        "trials": 100,
+        "agreed": 100,
+        "disagreed": 0,
+        "other": 0,
+        "wilson_95": [
+          0.963,
+          1.0
+        ]
+      },
+      "V01.responses.non_thinking.nonstream": {
+        "trials": 100,
+        "agreed": 100,
+        "disagreed": 0,
+        "other": 0,
+        "wilson_95": [
+          0.963,
+          1.0
+        ]
+      },
+      "V01.responses.non_thinking.stream": {
+        "trials": 100,
+        "agreed": 100,
+        "disagreed": 0,
+        "other": 0,
+        "wilson_95": [
+          0.963,
+          1.0
+        ]
+      },
+      "V01.responses.thinking.nonstream": {
+        "trials": 100,
+        "agreed": 100,
+        "disagreed": 0,
+        "other": 0,
+        "wilson_95": [
+          0.963,
+          1.0
+        ]
+      },
+      "V01.responses.thinking.stream": {
+        "trials": 100,
+        "agreed": 100,
+        "disagreed": 0,
+        "other": 0,
+        "wilson_95": [
+          0.963,
+          1.0
+        ]
+      },
+      "V02.chat.non_thinking.nonstream": {
+        "trials": 100,
+        "agreed": 100,
+        "disagreed": 0,
+        "other": 0,
+        "wilson_95": [
+          0.963,
+          1.0
+        ]
+      },
+      "V02.chat.non_thinking.stream": {
+        "trials": 100,
+        "agreed": 100,
+        "disagreed": 0,
+        "other": 0,
+        "wilson_95": [
+          0.963,
+          1.0
+        ]
+      },
+      "V02.chat.thinking.nonstream": {
+        "trials": 100,
+        "agreed": 100,
+        "disagreed": 0,
+        "other": 0,
+        "wilson_95": [
+          0.963,
+          1.0
+        ]
+      },
+      "V02.chat.thinking.stream": {
+        "trials": 100,
+        "agreed": 100,
+        "disagreed": 0,
+        "other": 0,
+        "wilson_95": [
+          0.963,
+          1.0
+        ]
+      },
+      "V02.responses.non_thinking.nonstream": {
+        "trials": 100,
+        "agreed": 100,
+        "disagreed": 0,
+        "other": 0,
+        "wilson_95": [
+          0.963,
+          1.0
+        ]
+      },
+      "V02.responses.non_thinking.stream": {
+        "trials": 100,
+        "agreed": 100,
+        "disagreed": 0,
+        "other": 0,
+        "wilson_95": [
+          0.963,
+          1.0
+        ]
+      },
+      "V02.responses.thinking.nonstream": {
+        "trials": 100,
+        "agreed": 100,
+        "disagreed": 0,
+        "other": 0,
+        "wilson_95": [
+          0.963,
+          1.0
+        ]
+      },
+      "V02.responses.thinking.stream": {
+        "trials": 100,
+        "agreed": 100,
+        "disagreed": 0,
+        "other": 0,
+        "wilson_95": [
+          0.963,
+          1.0
+        ]
+      },
+      "V03.chat.non_thinking.nonstream": {
+        "trials": 100,
+        "agreed": 100,
+        "disagreed": 0,
+        "other": 0,
+        "wilson_95": [
+          0.963,
+          1.0
+        ]
+      },
+      "V03.responses.non_thinking.nonstream": {
+        "trials": 100,
+        "agreed": 100,
+        "disagreed": 0,
+        "other": 0,
+        "wilson_95": [
+          0.963,
+          1.0
+        ]
+      },
+      "V04.chat.non_thinking.nonstream": {
+        "trials": 100,
+        "agreed": 100,
+        "disagreed": 0,
+        "other": 0,
+        "wilson_95": [
+          0.963,
+          1.0
+        ]
+      },
+      "V04.responses.non_thinking.nonstream": {
+        "trials": 100,
+        "agreed": 100,
+        "disagreed": 0,
+        "other": 0,
+        "wilson_95": [
+          0.963,
+          1.0
+        ]
+      },
+      "V05.chat.non_thinking.nonstream": {
+        "trials": 100,
+        "agreed": 100,
+        "disagreed": 0,
+        "other": 0,
+        "wilson_95": [
+          0.963,
+          1.0
+        ]
+      },
+      "V05.responses.non_thinking.nonstream": {
+        "trials": 100,
+        "agreed": 100,
+        "disagreed": 0,
+        "other": 0,
+        "wilson_95": [
+          0.963,
+          1.0
+        ]
+      },
+      "V09.chat.non_thinking.nonstream": {
+        "trials": 100,
+        "agreed": 100,
+        "disagreed": 0,
+        "other": 0,
+        "wilson_95": [
+          0.963,
+          1.0
+        ]
+      },
+      "V09.responses.non_thinking.nonstream": {
+        "trials": 100,
+        "agreed": 100,
+        "disagreed": 0,
+        "other": 0,
+        "wilson_95": [
+          0.963,
+          1.0
+        ]
+      }
+    }
+  },
+  "sources": {
+    "vision-2026-12-21": {
+      "run_id": "3cc98d7d-e6bf-419b-919f-176a382c7cf3",
+      "manifest_hash": "f79245b587f2cf778c01c5d5098a6a43707a6876656b7a692838210888d0419c",
+      "profile": "deepseek-vision-2026-12-21-v1",
+      "profile_hash": "d61274ff5e4dff5c5918e7669b704c377b4cc7ec45787a4b09c1898ea11e6d66",
+      "dataset_hash": "fa0335b02577bf56d733ddb6fbffdc6f15d2cd820d5cc476ae712e5486245512",
+      "original_counts": {
+        "INCONCLUSIVE": 30,
+        "PASS": 4
+      },
+      "original_exit_code": 2
+    },
+    "vision-2026-12-21-repeat": {
+      "run_id": "6399a22f-9dce-4f2d-b5f7-c5785858f9fd",
+      "manifest_hash": "5bf5f5d91c0a0b10386cc84c93f35c4beb4255c1823ae7fa3384ee1e5f7b35e6",
+      "profile": "deepseek-vision-2026-12-21-v1",
+      "profile_hash": "4a30f78e0318bb0687d9792ae0ed35e42237dadf61d2e5ed55fa61e985a24d80",
+      "dataset_hash": "507dd9e455142339f2f0b206909d8c08784b7015471505577c21a3134d397dd8",
+      "original_counts": {
+        "INCONCLUSIVE": 2400
+      },
+      "original_exit_code": 2
+    }
+  },
+  "artifact_sha256": {
+    "vision-2026-12-21": {
+      "manifest.json": "10040309a97e5d145f0cf94f8596b2174bce52d808073d2d66358771bd37716d",
+      "attempts.jsonl": "1fd0483e920c69e6bd88d9b143122ca3b4e2f657dff340234e2f1a7578154e76",
+      "results.jsonl": "1fddadf0cf4a6c603e4b43e2d6d587b41a339ca09b34b99ef0c335ee7a52a65c",
+      "evidence-index.json": "cd5501aa65a5763d0d0f88a2d1c9403de188e430007f0beb18b627b585f95cb6",
+      "summary.json": "ab52b432a7d9a2eebea1a85350293320374a3e844cb2d9c75d84bed232fa04f2",
+      "summary.md": "f7057918395c0deb30c21267c4ea2c94c37ad2165e91e78588bddfec65743e9e",
+      "junit.xml": "f17b54a69077c14b164d0e4fdfeeba8e2d40e7fac8a0e6d6834bdf6fe23ad055"
+    },
+    "vision-2026-12-21-repeat": {
+      "manifest.json": "1bd5e048ed00465e75c96f4f78736094388533147e8cb0540f8ce37f5949919f",
+      "attempts.jsonl": "b4a87a5c7fcd9b3e1e86856743e20f2c40e3fa943eecb134718e46185f9b3c2e",
+      "results.jsonl": "7934514629272fd0d13b723974264739058bb50fcce4a7286c6dbce58b4b9c09",
+      "evidence-index.json": "5c2c81de7a0a98b08b043034e725b4345a8be945d622b38bdcc0a50827b7e1a4",
+      "summary.json": "2ee6c8670caf15464e95bc6b12a9262cda8633849c5a5f87bf26e8b1758dfb27",
+      "summary.md": "441db01990815ed292417e0f404d342dc8f70d93dcee0e0bb0efbde9a2218dcb",
+      "junit.xml": "7441091c06b5cb9b1033055941c082e26d15e7cd78b5f8d66abe172373d59675"
+    }
+  },
+  "observed_prompt_tokens": {
+    "chat": {
+      "V06": {
+        "text": 11,
+        "one_image": 196,
+        "two_images": 381
+      },
+      "V08": {
+        "px64": 196,
+        "px256": 196,
+        "px1024": 664,
+        "px1400": 1006,
+        "px2000": 1006
+      }
+    },
+    "responses": {
+      "V06": {
+        "text": 11,
+        "one_image": 196,
+        "two_images": 381
+      },
+      "V08": {
+        "px64": 196,
+        "px256": 196,
+        "px1024": 664,
+        "px1400": 1006,
+        "px2000": 1006
+      }
+    }
+  },
+  "offline_replay": {
+    "live_calls": 0,
+    "exact_requests_matched": true,
+    "mocked_requests": 48,
+    "counts": {
+      "PASS": 34
+    },
+    "exit_code": 0,
+    "observed_assertion_counts": {
+      "PASS": 172
+    }
+  },
+  "acceptance_replay": {
+    "policy": "strict-contract-v1",
+    "flash": {
+      "verdict": "PASS",
+      "exit_code": 0,
+      "integrity": "verified",
+      "required": {
+        "PASS": 96
+      }
+    }
+  },
+  "rule_case_coverage": {
+    "chat.vision.v01": [
+      "V01.chat.non_thinking.nonstream",
+      "V01.chat.non_thinking.stream",
+      "V01.chat.thinking.nonstream",
+      "V01.chat.thinking.stream"
+    ],
+    "chat.vision.v02": [
+      "V02.chat.non_thinking.nonstream",
+      "V02.chat.non_thinking.stream",
+      "V02.chat.thinking.nonstream",
+      "V02.chat.thinking.stream"
+    ],
+    "chat.vision.v03": [
+      "V03.chat.non_thinking.nonstream"
+    ],
+    "chat.vision.v04": [
+      "V04.chat.non_thinking.nonstream"
+    ],
+    "chat.vision.v05": [
+      "V05.chat.non_thinking.nonstream"
+    ],
+    "chat.vision.v06": [
+      "V06.chat.non_thinking.nonstream"
+    ],
+    "chat.vision.v07": [
+      "V07.chat.non_thinking.nonstream"
+    ],
+    "chat.vision.v08": [
+      "V08.chat.non_thinking.nonstream"
+    ],
+    "chat.vision.v09": [
+      "V09.chat.non_thinking.nonstream"
+    ],
+    "responses.vision.v01": [
+      "V01.responses.non_thinking.nonstream",
+      "V01.responses.non_thinking.stream",
+      "V01.responses.thinking.nonstream",
+      "V01.responses.thinking.stream"
+    ],
+    "responses.vision.v02": [
+      "V02.responses.non_thinking.nonstream",
+      "V02.responses.non_thinking.stream",
+      "V02.responses.thinking.nonstream",
+      "V02.responses.thinking.stream"
+    ],
+    "responses.vision.v03": [
+      "V03.responses.non_thinking.nonstream"
+    ],
+    "responses.vision.v04": [
+      "V04.responses.non_thinking.nonstream"
+    ],
+    "responses.vision.v05": [
+      "V05.responses.non_thinking.nonstream"
+    ],
+    "responses.vision.v06": [
+      "V06.responses.non_thinking.nonstream"
+    ],
+    "responses.vision.v07": [
+      "V07.responses.non_thinking.nonstream"
+    ],
+    "responses.vision.v08": [
+      "V08.responses.non_thinking.nonstream"
+    ],
+    "responses.vision.v09": [
+      "V09.responses.non_thinking.nonstream"
+    ]
+  },
+  "rule_models": {
+    "chat.vision.v01": [
+      "deepseek-flash"
+    ],
+    "chat.vision.v02": [
+      "deepseek-flash"
+    ],
+    "chat.vision.v03": [
+      "deepseek-flash"
+    ],
+    "chat.vision.v04": [
+      "deepseek-flash"
+    ],
+    "chat.vision.v05": [
+      "deepseek-flash"
+    ],
+    "chat.vision.v06": [
+      "deepseek-flash"
+    ],
+    "chat.vision.v07": [
+      "deepseek-flash"
+    ],
+    "chat.vision.v08": [
+      "deepseek-flash"
+    ],
+    "chat.vision.v09": [
+      "deepseek-flash"
+    ],
+    "responses.vision.v01": [
+      "deepseek-flash"
+    ],
+    "responses.vision.v02": [
+      "deepseek-flash"
+    ],
+    "responses.vision.v03": [
+      "deepseek-flash"
+    ],
+    "responses.vision.v04": [
+      "deepseek-flash"
+    ],
+    "responses.vision.v05": [
+      "deepseek-flash"
+    ],
+    "responses.vision.v06": [
+      "deepseek-flash"
+    ],
+    "responses.vision.v07": [
+      "deepseek-flash"
+    ],
+    "responses.vision.v08": [
+      "deepseek-flash"
+    ],
+    "responses.vision.v09": [
+      "deepseek-flash"
+    ]
+  },
+  "trials": [
+    {
+      "endpoint": "flash",
+      "case_id": "C01.chat.non_thinking.nonstream",
+      "status": "PASS",
+      "assertion_counts": {
+        "PASS": 4
+      },
+      "source": "vision-2026-12-21",
+      "exact_requests_matched": true,
+      "request_hashes": [
+        "0aa3ebfea6c9bff1dabcc269aaac2864209a85c18b97d00d6a7f939cfd69baf5"
+      ],
+      "evidence_hashes": [
+        "e05820f8589d2c6d743059b9d7ba466db495ab0d64297ac522e971015faabea2"
+      ]
+    },
+    {
+      "endpoint": "flash",
+      "case_id": "C01.chat.non_thinking.stream",
+      "status": "PASS",
+      "assertion_counts": {
+        "PASS": 3
+      },
+      "source": "vision-2026-12-21",
+      "exact_requests_matched": true,
+      "request_hashes": [
+        "8bb6f3f80c88d5be2a0df960caa07d8e19cae75586ec99a3a1c8f6d12c3e46f5"
+      ],
+      "evidence_hashes": [
+        "d961425987e6d5c8c6ec68be7b5fe6f73c8002cc7e064637db4d4a02a63e5be8"
+      ]
+    },
+    {
+      "endpoint": "flash",
+      "case_id": "V01.chat.non_thinking.nonstream",
+      "status": "PASS",
+      "assertion_counts": {
+        "PASS": 3
+      },
+      "source": "vision-2026-12-21",
+      "exact_requests_matched": true,
+      "request_hashes": [
+        "2584631b3c536118c578fd1b2dc768e7d9012c8ef00e3196eea688ffa2a46ac4"
+      ],
+      "evidence_hashes": [
+        "db8bcabae593acb1cc427a14ba01b198e5541b50f305703de00413b18c196df9"
+      ]
+    },
+    {
+      "endpoint": "flash",
+      "case_id": "V01.chat.non_thinking.stream",
+      "status": "PASS",
+      "assertion_counts": {
+        "PASS": 2
+      },
+      "source": "vision-2026-12-21",
+      "exact_requests_matched": true,
+      "request_hashes": [
+        "d3990adebf69fa9d31fde66d24e3f61ae7b5ac7e36df1d16e50a146609bd9cbe"
+      ],
+      "evidence_hashes": [
+        "db9d678f8036aa8971ca94a1fcf6e564c137f09b3db329d4a6162dbe9a5a58c4"
+      ]
+    },
+    {
+      "endpoint": "flash",
+      "case_id": "V01.chat.thinking.nonstream",
+      "status": "PASS",
+      "assertion_counts": {
+        "PASS": 4
+      },
+      "source": "vision-2026-12-21",
+      "exact_requests_matched": true,
+      "request_hashes": [
+        "8887c56bb148861628e4af69faac41bc6af28f9f3ff2f0ce3bb867a06ef99a80"
+      ],
+      "evidence_hashes": [
+        "4d82603c57e84cc84096d06dca603f7b166deadfc63431d7ae03c2cbc92c5e6a"
+      ]
+    },
+    {
+      "endpoint": "flash",
+      "case_id": "V01.chat.thinking.stream",
+      "status": "PASS",
+      "assertion_counts": {
+        "PASS": 3
+      },
+      "source": "vision-2026-12-21",
+      "exact_requests_matched": true,
+      "request_hashes": [
+        "ab05a0f5ddc7298c24013815d47c59ccb072f7068c3a63d45653da38214c9ac0"
+      ],
+      "evidence_hashes": [
+        "8c51a2c2b00b3504a8ca6b613220ccb333160f7afddec9357449e7bad6de5efe"
+      ]
+    },
+    {
+      "endpoint": "flash",
+      "case_id": "V02.chat.non_thinking.nonstream",
+      "status": "PASS",
+      "assertion_counts": {
+        "PASS": 3
+      },
+      "source": "vision-2026-12-21",
+      "exact_requests_matched": true,
+      "request_hashes": [
+        "cb0b3cbcae37bb0e9ebf1a4ca186d42be2191f275f93013da7934e89a6ba9803"
+      ],
+      "evidence_hashes": [
+        "fb11528eb3feedf742635765c0bef0c518769d3b3fe26ed0cdfadaa5a755bf12"
+      ]
+    },
+    {
+      "endpoint": "flash",
+      "case_id": "V02.chat.non_thinking.stream",
+      "status": "PASS",
+      "assertion_counts": {
+        "PASS": 2
+      },
+      "source": "vision-2026-12-21",
+      "exact_requests_matched": true,
+      "request_hashes": [
+        "b8938129da55ef3fa24ade5ebf57db693e4aab96e8e3a4e07eaca8318b1d558d"
+      ],
+      "evidence_hashes": [
+        "b53e65e635d066d7444bc92545707d8f1f1e374a2daec6f8ee310e1a4a92fa7e"
+      ]
+    },
+    {
+      "endpoint": "flash",
+      "case_id": "V02.chat.thinking.nonstream",
+      "status": "PASS",
+      "assertion_counts": {
+        "PASS": 4
+      },
+      "source": "vision-2026-12-21",
+      "exact_requests_matched": true,
+      "request_hashes": [
+        "031dc08730bf66ae3cbb7b3f148202832bee4e636f477e3f23f015203f84bbf7"
+      ],
+      "evidence_hashes": [
+        "d5b78a2d9a907fcaaa59f6bbc6095ccc8dcf4bbf4dc9443ba4f46b5c43d4a32e"
+      ]
+    },
+    {
+      "endpoint": "flash",
+      "case_id": "V02.chat.thinking.stream",
+      "status": "PASS",
+      "assertion_counts": {
+        "PASS": 3
+      },
+      "source": "vision-2026-12-21",
+      "exact_requests_matched": true,
+      "request_hashes": [
+        "9a57928abfbe90ab5b75d9babd08e0ad914b4b1cfc8d29b4aab1da5e4ff9f25f"
+      ],
+      "evidence_hashes": [
+        "c83aa1242434e9090487bdb614fe045e6cc0a1da0dead7eed5552160d2be631d"
+      ]
+    },
+    {
+      "endpoint": "flash",
+      "case_id": "V03.chat.non_thinking.nonstream",
+      "status": "PASS",
+      "assertion_counts": {
+        "PASS": 3
+      },
+      "source": "vision-2026-12-21",
+      "exact_requests_matched": true,
+      "request_hashes": [
+        "fbcd991651f37a9ed32ee409880e911c535cfca1aad947ffe603b572b2169107"
+      ],
+      "evidence_hashes": [
+        "b50f0a12266800f19580ddc6e693fcde23c5c13c51504f28170187003a9a99a0"
+      ]
+    },
+    {
+      "endpoint": "flash",
+      "case_id": "V04.chat.non_thinking.nonstream",
+      "status": "PASS",
+      "assertion_counts": {
+        "PASS": 3
+      },
+      "source": "vision-2026-12-21",
+      "exact_requests_matched": true,
+      "request_hashes": [
+        "5f3b2af484c68cc7ce7b1a07e2be9bab4bd1651c8956938810c4ded564d52339"
+      ],
+      "evidence_hashes": [
+        "6bb1b35c26eb0fe9e4ada15d9e5678d802630e47d74dabd6e605d138c81f260a"
+      ]
+    },
+    {
+      "endpoint": "flash",
+      "case_id": "V05.chat.non_thinking.nonstream",
+      "status": "PASS",
+      "assertion_counts": {
+        "PASS": 7
+      },
+      "source": "vision-2026-12-21",
+      "exact_requests_matched": true,
+      "request_hashes": [
+        "43fc26ca593f30e50893fc7e02a97eef0f18358722b37b4151dd19a284d7f18c",
+        "1fbc7425ccda9fb0500356b2e97211feec8e39cffcc505abe13a6eafa1938d78"
+      ],
+      "evidence_hashes": [
+        "43e4b5c007aa16cf0cf8be5e58a90a393ca01667b20825d3dfe3d155cc030211",
+        "8c03ac4620d1c3678261d7e118cdf533d7c20356cb94203b2e86fd0615eb7496"
+      ]
+    },
+    {
+      "endpoint": "flash",
+      "case_id": "V06.chat.non_thinking.nonstream",
+      "status": "PASS",
+      "assertion_counts": {
+        "PASS": 14
+      },
+      "source": "vision-2026-12-21",
+      "exact_requests_matched": true,
+      "request_hashes": [
+        "bef902a33090d5fbb537e25f5ef5e6ddaef6f24659ee5ed73d96f365a93cb165",
+        "a0f5e936cd6f8ca5b19d04724c22d0ce873a634510be763edc4e43ee0a97644b",
+        "ad00bff7349f406184688e52ef75ad99cb87dc0ee037ffff03f831b31cfd4a87"
+      ],
+      "evidence_hashes": [
+        "7a84aa31e695ed6e2a75d44d2bfa58310a471df4d333e57a1a32f65abb30f9c8",
+        "1b0f9db42ff204836a16ae26b7577c3fe8ef740e4293c1ffff6bb3d429a1963a",
+        "447eb9f76b1d6d510d318301e35d723850e0790ab6df96f6b734f2120ec4ad99"
+      ]
+    },
+    {
+      "endpoint": "flash",
+      "case_id": "V07.chat.non_thinking.nonstream",
+      "status": "PASS",
+      "assertion_counts": {
+        "PASS": 1
+      },
+      "source": "vision-2026-12-21",
+      "exact_requests_matched": true,
+      "request_hashes": [
+        "d29c66c80281def1fb5c5013712c9a8293c5648c5a3c03df6ac3b955b23f90e4"
+      ],
+      "evidence_hashes": [
+        "cedecd44c825c70411595513e72bdaffc859820cfc4eabf113b376c62b0192ef"
+      ]
+    },
+    {
+      "endpoint": "flash",
+      "case_id": "V08.chat.non_thinking.nonstream",
+      "status": "PASS",
+      "assertion_counts": {
+        "PASS": 24
+      },
+      "source": "vision-2026-12-21",
+      "exact_requests_matched": true,
+      "request_hashes": [
+        "ec584ac5e7dde4873385cd20b18fb7fa22563caf44308a18c89bb2258eec2134",
+        "ae20fdcc82a959e20f59836d3c83d48bc972f67d1b37a105e1558c69ec826893",
+        "6a403107fd0ad3d9099dd2585831debfd660f5f61b1a11b98ac34f0e17ba1458",
+        "ef25f286a5d75f316e0c3ae2283c1899b268e1b95204a74a0c4e19aa1cd96da9",
+        "6f963d2a0de67e984f26131940b871e8f7ab09e94075e7dc948c294d6ad69ed9"
+      ],
+      "evidence_hashes": [
+        "4e9a12463ff25a0d8caf6201261d3e57526e3001bce787dd7b91c72d3cc3e946",
+        "dc08589c52fab36c501faa9fcd51f693fa6f481ee47350cebadfa8b24d54616a",
+        "adbb125601188d16714fb23f1e0ee1583c5f4d8c3ba41e0cae65cd2ef34c633d",
+        "7c20c6c067b9420605b495b5d61a8eadf8a5bd904a0a26a2da33bb7894885c37",
+        "611019d091ef43e9f307c0035fb5ef8397e87c40cec0e945590c35d01def02c1"
+      ]
+    },
+    {
+      "endpoint": "flash",
+      "case_id": "V09.chat.non_thinking.nonstream",
+      "status": "PASS",
+      "assertion_counts": {
+        "PASS": 3
+      },
+      "source": "vision-2026-12-21",
+      "exact_requests_matched": true,
+      "request_hashes": [
+        "02b5c10f5e2645a19b954e9629fbe53105341696dd867c017898c361baa83773"
+      ],
+      "evidence_hashes": [
+        "1345d303a07aeef4edb91424944d3aaefc4207f5b6b8d6a833bcd2c5a80b4d7d"
+      ]
+    },
+    {
+      "endpoint": "flash",
+      "case_id": "C01.responses.non_thinking.nonstream",
+      "status": "PASS",
+      "assertion_counts": {
+        "PASS": 4
+      },
+      "source": "vision-2026-12-21",
+      "exact_requests_matched": true,
+      "request_hashes": [
+        "15529147e311bb50236d2be3fb62977802cf931e29957c2425ef104a1ba36436"
+      ],
+      "evidence_hashes": [
+        "01dd54142fc73041200b42df6eee871f7d36b6069e6b1b371ec97cc912b54f69"
+      ]
+    },
+    {
+      "endpoint": "flash",
+      "case_id": "C01.responses.non_thinking.stream",
+      "status": "PASS",
+      "assertion_counts": {
+        "PASS": 3
+      },
+      "source": "vision-2026-12-21",
+      "exact_requests_matched": true,
+      "request_hashes": [
+        "53fef671b8e19c9b889ef7b10b51b0ab101400f0054be30d2edb65eceed7b6f2"
+      ],
+      "evidence_hashes": [
+        "8a1c218ae671ebce7b9f8ae606cbc562123c5cef54f3835a70f8b1c8931aa212"
+      ]
+    },
+    {
+      "endpoint": "flash",
+      "case_id": "V01.responses.non_thinking.nonstream",
+      "status": "PASS",
+      "assertion_counts": {
+        "PASS": 3
+      },
+      "source": "vision-2026-12-21",
+      "exact_requests_matched": true,
+      "request_hashes": [
+        "304bcc81e9c135a8b630fc9ea78bc154370b9272c620e8448b544cb2391da792"
+      ],
+      "evidence_hashes": [
+        "cdb3a7dad4a0b5125bb6bc321f627f1be57050fe7e33e74f619ccdd681c8cb7c"
+      ]
+    },
+    {
+      "endpoint": "flash",
+      "case_id": "V01.responses.non_thinking.stream",
+      "status": "PASS",
+      "assertion_counts": {
+        "PASS": 2
+      },
+      "source": "vision-2026-12-21",
+      "exact_requests_matched": true,
+      "request_hashes": [
+        "e5d86dbd2da94f3d7ee897b3e2acead8b5f59824d4d0512c11e80db8b9790b7c"
+      ],
+      "evidence_hashes": [
+        "47a856c495b4594b0f12527ba36d89abc36b1e7a6cf14c453781c6020d2ac382"
+      ]
+    },
+    {
+      "endpoint": "flash",
+      "case_id": "V01.responses.thinking.nonstream",
+      "status": "PASS",
+      "assertion_counts": {
+        "PASS": 4
+      },
+      "source": "vision-2026-12-21",
+      "exact_requests_matched": true,
+      "request_hashes": [
+        "26da322f9e0e580557e153b0bc0f33619008d5b8771c390327b3d4b157b23bf9"
+      ],
+      "evidence_hashes": [
+        "7c5ad83578998159a19ff066735c982dbd2d31c69f4ea10a2304c1cc480c8f62"
+      ]
+    },
+    {
+      "endpoint": "flash",
+      "case_id": "V01.responses.thinking.stream",
+      "status": "PASS",
+      "assertion_counts": {
+        "PASS": 3
+      },
+      "source": "vision-2026-12-21",
+      "exact_requests_matched": true,
+      "request_hashes": [
+        "c2bac1b889ad22590b8b3e446cddcb9e139ff76c224509f3b5ebb12518d36e0d"
+      ],
+      "evidence_hashes": [
+        "5f107a5d0f6ab0c046184a8c7fd9fcf7d4d9487f26d3eaa0995b7736f79c2260"
+      ]
+    },
+    {
+      "endpoint": "flash",
+      "case_id": "V02.responses.non_thinking.nonstream",
+      "status": "PASS",
+      "assertion_counts": {
+        "PASS": 3
+      },
+      "source": "vision-2026-12-21",
+      "exact_requests_matched": true,
+      "request_hashes": [
+        "28662679b9ec16058665603890e89726ebddcb823693b3f5a569f4b7b69bebfa"
+      ],
+      "evidence_hashes": [
+        "b6d7bf947381a49d94ba7707988231434eec6311ed6c8e0975d832dab96cbc4b"
+      ]
+    },
+    {
+      "endpoint": "flash",
+      "case_id": "V02.responses.non_thinking.stream",
+      "status": "PASS",
+      "assertion_counts": {
+        "PASS": 2
+      },
+      "source": "vision-2026-12-21",
+      "exact_requests_matched": true,
+      "request_hashes": [
+        "5abab7971d147e9ddf612c7ea541205cca50bb66751b765a5fea2d32463911a7"
+      ],
+      "evidence_hashes": [
+        "1ca7f245bd84ec25efbac901e9bc16b139a610c86c34d09509043113bacaf3be"
+      ]
+    },
+    {
+      "endpoint": "flash",
+      "case_id": "V02.responses.thinking.nonstream",
+      "status": "PASS",
+      "assertion_counts": {
+        "PASS": 4
+      },
+      "source": "vision-2026-12-21",
+      "exact_requests_matched": true,
+      "request_hashes": [
+        "79c54d7de076afa78a623528b846901117e45451853c2e4ecac1bfd51a0d6895"
+      ],
+      "evidence_hashes": [
+        "fbcb1a0cd994e70e9bc4e11e42e4b39289727fec459409bc4ebe6f67c1b96ffe"
+      ]
+    },
+    {
+      "endpoint": "flash",
+      "case_id": "V02.responses.thinking.stream",
+      "status": "PASS",
+      "assertion_counts": {
+        "PASS": 3
+      },
+      "source": "vision-2026-12-21",
+      "exact_requests_matched": true,
+      "request_hashes": [
+        "756101a2455544389409f53e9f8403b6e486c5cba49aa17948c9060991315a10"
+      ],
+      "evidence_hashes": [
+        "97b6d5e06bf1de8643baaed76b030796175e8f29ce8ee03e7679f606581bcaea"
+      ]
+    },
+    {
+      "endpoint": "flash",
+      "case_id": "V03.responses.non_thinking.nonstream",
+      "status": "PASS",
+      "assertion_counts": {
+        "PASS": 3
+      },
+      "source": "vision-2026-12-21",
+      "exact_requests_matched": true,
+      "request_hashes": [
+        "8eacaffaa8445ad8296a36eddca3c87677a6fcd429c071de3c548ed9501ef3fc"
+      ],
+      "evidence_hashes": [
+        "a09d5304a960bc9adcb15ec9394264346f90640a06e5e18bd5f3d4eadaaee7cc"
+      ]
+    },
+    {
+      "endpoint": "flash",
+      "case_id": "V04.responses.non_thinking.nonstream",
+      "status": "PASS",
+      "assertion_counts": {
+        "PASS": 3
+      },
+      "source": "vision-2026-12-21",
+      "exact_requests_matched": true,
+      "request_hashes": [
+        "09d5497698125048eb8a631acb9b6b92c2b07a3ea5c186e496992e34f4065338"
+      ],
+      "evidence_hashes": [
+        "dd7a86d28c1f62abe22e7f14240ace2ebc9309d149acd00c782b0785466cc12b"
+      ]
+    },
+    {
+      "endpoint": "flash",
+      "case_id": "V05.responses.non_thinking.nonstream",
+      "status": "PASS",
+      "assertion_counts": {
+        "PASS": 7
+      },
+      "source": "vision-2026-12-21",
+      "exact_requests_matched": true,
+      "request_hashes": [
+        "e90078b4774c202536c84cf76ad0da0ce9373b8b02a7559b9d69a2e69efef390",
+        "2035f9546bf2a77390ebbda162d2e4dac9208f7ddd0c632be3ca6dc652ab1868"
+      ],
+      "evidence_hashes": [
+        "e9d669dd6e499ad525fb0070d56d1c98e90e57aaf5a44bd4ea2bf692577b8382",
+        "57f0a1057f7a27bb6f67484c4ce5afdbe9bb10d1af8da577dbed7c94c9702f70"
+      ]
+    },
+    {
+      "endpoint": "flash",
+      "case_id": "V06.responses.non_thinking.nonstream",
+      "status": "PASS",
+      "assertion_counts": {
+        "PASS": 14
+      },
+      "source": "vision-2026-12-21",
+      "exact_requests_matched": true,
+      "request_hashes": [
+        "2ea5969d8852c148b23b24b58bd32650287e84e9828b7a70e15505f758bcf7d2",
+        "7ddae255445034e7fd044aa24403f34d29d74672ab22b392288f0899765f1f2d",
+        "9e5e95b4c9c7311ff72ad3aa04bebe2fb73db5a54c45a1e896b6662ffe1424ff"
+      ],
+      "evidence_hashes": [
+        "d2a7efa721a53ce199d572da1c60796d802af51167cc7c965a8d3863675c35d4",
+        "96012f4c10df9fd35652b3848081996700eacaa6007a12f8eeb99b93aefa732e",
+        "cfb6a70b9f05eb1c7d76b632869c152d961558dd0f7d2d5a742dd3636065b302"
+      ]
+    },
+    {
+      "endpoint": "flash",
+      "case_id": "V07.responses.non_thinking.nonstream",
+      "status": "PASS",
+      "assertion_counts": {
+        "PASS": 1
+      },
+      "source": "vision-2026-12-21",
+      "exact_requests_matched": true,
+      "request_hashes": [
+        "2c67ecb522397d3fe4cec5ff33aa5c4903bdb1a26ea9108a397cd2616476f4a6"
+      ],
+      "evidence_hashes": [
+        "87e6eb7cb6f6726df4a9e7788cb7e9f32a5b925c41a7e9b4ea68bec72ebcf34d"
+      ]
+    },
+    {
+      "endpoint": "flash",
+      "case_id": "V08.responses.non_thinking.nonstream",
+      "status": "PASS",
+      "assertion_counts": {
+        "PASS": 24
+      },
+      "source": "vision-2026-12-21",
+      "exact_requests_matched": true,
+      "request_hashes": [
+        "860f66ea42d35cafceac5367df9ccb7bf9003a400534cda58169ac2f700cd0f6",
+        "062fd6dc0bf7afe2f0266be46d1c72b84ce47c6a8ee846eb86e51b5c05bba225",
+        "dc360e68ef54b34538d360db6b8483f93f19de7e7cea588cf43ad215e33d0ea4",
+        "8a016cb0dbbb2521cb96199fde5849770208161020343fd7d702ba43c5b1d730",
+        "77cfdfbfeaca504cf8e92985ea094b78b5fba42ea919e50a72e44075a86f66f9"
+      ],
+      "evidence_hashes": [
+        "ed529267ddb1249dbf74954b3d3510fd3ea6aa1bf39fa427e19b1ec8893b1393",
+        "faf6c3ae08b6c9cd367ea8d1f13ac28fa228ca3016b2e4fba8669b805576e28c",
+        "de95d47ee943106c1b0a71af058e4aef084c6b7b473d5bd20347736262d5b791",
+        "37412ada91bdb7a32128a67d8a6f49d64eea92fd16c36f15a3a3c71d1905534a",
+        "dc85dc193cef9ba643f6946ffadf75176716aee82171960b0ccf6c0c31326a4f"
+      ]
+    },
+    {
+      "endpoint": "flash",
+      "case_id": "V09.responses.non_thinking.nonstream",
+      "status": "PASS",
+      "assertion_counts": {
+        "PASS": 3
+      },
+      "source": "vision-2026-12-21",
+      "exact_requests_matched": true,
+      "request_hashes": [
+        "31ea889c872b1a9e12400f0d7a18086996e1c25ae06f489692aa2c787fe7511d"
+      ],
+      "evidence_hashes": [
+        "aa9a15cb86d4fc31939fbb5f47974dde4e7be77a65af4b03dbe58916d27491bc"
+      ]
+    }
+  ],
+  "limitations": [
+    "One capture calibrates V06-V08: reported prompt tokens and the assistant-image status do not depend on sampling. The alias is mutable and the release is an operator declaration; GET /models listed deepseek-flash and deepseek-v4-pro before each run.",
+    "The answer rules of V01-V05 and V09 were promoted because every variant agreed in 100 of 100 repetitions at the API's default sampling (DPV sends no temperature). That bounds each variant's agreement rate below by about 96.3% (Wilson 95%); it does not show the rate is 100%.",
+    "The repeat run used a measurement profile: v1's rules and cases, with the vision preset narrowed to the answer cases and its request, retry and concurrency budgets raised. No request was retried, and DPV ran the trials one at a time.",
+    "A run three minutes before the capture, when V03 still asked for the two colors joined by a comma, is not a source: one Responses answer put a space after the comma. V03 now asks for a hyphen.",
+    "The live runs preceded this scoring; all original outcomes and evidence are preserved and this is a new scoring and profile version."
+  ]
+}

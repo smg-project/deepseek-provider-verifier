@@ -145,11 +145,12 @@ See the
 
 ## Image input
 
-The opt-in `deepseek-vision-2026-12-21-v1` profile checks that a provider passes
+The opt-in `deepseek-vision-2026-12-21-v2` profile checks that a provider passes
 images through to the model on both protocols. It follows the DeepSeek API
-documentation retrieved on 2026-12-21: `deepseek-flash` accepts images in user,
-system and tool messages (Responses: message items and function-call outputs),
-and an image in an assistant message returns 400. DPV draws its test images in
+documentation retrieved on 2026-12-21 and was calibrated against the official
+API the same day: `deepseek-flash` accepts images in user, system and tool
+messages (Responses: message items and function-call outputs), and an image in
+an assistant message returns 400. DPV draws its test images in
 code (`src/deepseek_provider_verifier/vision_fixtures.py`), so the repository
 carries no third-party image.
 
@@ -164,9 +165,15 @@ a gateway or server that rejects, drops, reorders or corrupts images, swaps
 color channels or leaves image tokens uncounted. They do not measure how well
 the model understands images; benchmarks such as OCRBench and MMMU do that.
 
-Every rule is diagnostic until a calibration against the official API promotes
-the ones that pass, so for now a run ends INCONCLUSIVE rather than PASS. Plan it
-offline:
+Gates apply only within the
+[recorded calibration](docs/calibration/official-vision-2026-12-21.json):
+declared model, release string and variant must match. V06–V08 were calibrated
+from one official capture. The answer checks V01–V05 and V09 were promoted only
+after every variant gave the expected answer in 100 of 100 repeated official
+requests. To check a candidate against the same scope, set its `contract_model`
+and `model_release` to `deepseek-flash` and `DeepSeek-V4.1-Flash-1214`. The
+diagnostic profile that was run, `deepseek-vision-2026-12-21-v1`, is unchanged.
+Plan it offline:
 
 ```sh
 uv run dpv plan --config configs/vision.example.toml --policy strict-contract-v1
