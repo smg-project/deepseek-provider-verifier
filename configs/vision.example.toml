@@ -1,0 +1,25 @@
+# Opt-in image-input checks: generated PNG images sent as data URLs, written
+# against the DeepSeek API documentation retrieved on 2026-12-21. Outside the
+# bounded core. Every new rule is diagnostic until a dated official capture
+# calibrates it; C01 is the calibrated functional control `dpv verify` needs.
+# deepseek-v4-pro does not accept images, so only deepseek-flash is listed.
+# Inspect the plan first: `dpv plan --config <this-file> --policy strict-contract-v1`.
+# The key stays in DEEPSEEK_API_KEY; never put it in this file.
+[run]
+profile = "deepseek-vision-2026-12-21-v1"
+suite = "vision"
+protocols = ["chat", "responses"]
+repetitions = 1
+concurrency = 1
+max_attempts_per_endpoint = 48
+retries = 0
+scorer_revision = "vision-v1"
+
+# The release is an operator declaration: the pricing page retrieved on
+# 2026-12-21 says deepseek-flash is served by DeepSeek-V4.1-Flash-1214. Aliases
+# are mutable: recheck GET /models before a run and record what it lists.
+[endpoints.flash]
+base_url = "https://api.deepseek.com"
+api_key_env = "DEEPSEEK_API_KEY"
+model = "deepseek-flash"
+model_release = "DeepSeek-V4.1-Flash-1214"

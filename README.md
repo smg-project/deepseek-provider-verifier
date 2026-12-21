@@ -143,6 +143,39 @@ diagnostic profile that was run, `deepseek-effort-2026-12-15-v1`, is unchanged.
 See the
 [cases, sources, comparison design and calibration](docs/contract-sources.md#reasoning-effort-thinking-switches-and-literal-special-token-text-december-15).
 
+## Image input
+
+The opt-in `deepseek-vision-2026-12-21-v1` profile checks that a provider passes
+images through to the model on both protocols. It follows the DeepSeek API
+documentation retrieved on 2026-12-21: `deepseek-flash` accepts images in user,
+system and tool messages (Responses: message items and function-call outputs),
+and an image in an assistant message returns 400. DPV draws its test images in
+code (`src/deepseek_provider_verifier/vision_fixtures.py`), so the repository
+carries no third-party image.
+
+Cases V01–V05 and V09 ask questions that the image alone answers: a color, a
+four-character code, the colors of two images in order, an image between two
+texts, a code from an image in an earlier turn, and an image that a tool returned. V06 and
+V08 compare the reported prompt tokens of sibling requests that differ only in
+their images: an image must add tokens, and the documented resizing must show
+(images below about 544×544 count alike, as do images above about 1300×1300).
+V07 sends an image in an assistant message and expects a 4xx. These checks catch
+a gateway or server that rejects, drops, reorders or corrupts images, swaps
+color channels or leaves image tokens uncounted. They do not measure how well
+the model understands images; benchmarks such as OCRBench and MMMU do that.
+
+Every rule is diagnostic until a calibration against the official API promotes
+the ones that pass, so for now a run ends INCONCLUSIVE rather than PASS. Plan it
+offline:
+
+```sh
+uv run dpv plan --config configs/vision.example.toml --policy strict-contract-v1
+```
+
+The preset has 34 trials (with C01 as the functional control), a 48-request
+ceiling and 53,248 output tokens. See the
+[cases, sources and scope](docs/contract-sources.md#image-input-december-21).
+
 ## Four-request offline fixture example
 
 The installed distribution includes `configs/offline-fixture.example.toml`, `profiles/offline-confirmation.example.json`, and a small standard-library fixture provider. The profile selects C01 for Chat and Responses in streaming and non-streaming modes: exactly four requests to one endpoint. C02, C17, and C20 attach assertions to those requests without increasing the budget.

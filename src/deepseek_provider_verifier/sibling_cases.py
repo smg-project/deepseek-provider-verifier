@@ -42,7 +42,7 @@ def validate_sibling_oracle(steps: list[dict], oracle: dict) -> None:
     for step in steps:
         if (
             step.get("kind") != "user"
-            or not isinstance(step.get("content"), str)
+            or not isinstance(step.get("content"), (str, list))
             or not step["content"]
             or {"replay_from", "mutation", "expect"} & set(step)
         ):
