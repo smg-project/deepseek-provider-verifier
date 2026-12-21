@@ -6,6 +6,7 @@ from importlib.resources import files
 from pathlib import Path
 
 from .records import BehavioralPrompt, CaseTemplate
+from .vision_fixtures import materialize
 
 
 def content_hash(value) -> str:
@@ -51,7 +52,7 @@ def load_cases(
     names = [f"{p}.jsonl" for p in selected_protocols]
     if case_ids is not None:
         # Opt-in catalogs load only when a preset names their case IDs.
-        names.extend(("compatibility.jsonl", "effort.jsonl"))
+        names.extend(("compatibility.jsonl", "effort.jsonl", "vision.jsonl"))
     for name in names:
         for line in _resource(name).read_text().splitlines():
             value = json.loads(line)
@@ -63,6 +64,8 @@ def load_cases(
                 if "prompt_id" in step:
                     prompt = prompts[step["prompt_id"]]
                     step.update(content=prompt.content, prompt_hash=prompt.content_hash)
+            # Image fixtures are generated here, so the dataset hash covers them.
+            value["steps"] = materialize(value["steps"])
             templates.append(CaseTemplate.model_validate(value))
     if case_ids is not None:
         depth_ids = [id for id in case_ids if id.startswith(("R", "W", "S", "L"))]

@@ -636,3 +636,24 @@ def test_invalid_exceeds_comparisons_are_rejected(comparison):
 def test_sibling_steps_must_be_independent_user_requests(bad_step):
     with pytest.raises(ValidationError, match="sibling"):
         _template(GOOD_ORACLE, steps=[{"kind": "user", "content": PROMPT}, bad_step])
+
+
+def test_sibling_steps_may_carry_content_part_lists():
+    # Vision siblings send part lists so that only the image differs.
+    parts = [{"type": "text", "text": PROMPT}]
+    _template(
+        GOOD_ORACLE,
+        steps=[{"kind": "user", "content": parts}, {"kind": "user", "content": parts}],
+    )
+
+
+@pytest.mark.parametrize("content", [[], "", {"type": "text", "text": PROMPT}, 42])
+def test_sibling_content_must_be_nonempty_text_or_parts(content):
+    with pytest.raises(ValidationError, match="sibling"):
+        _template(
+            GOOD_ORACLE,
+            steps=[
+                {"kind": "user", "content": PROMPT},
+                {"kind": "user", "content": content},
+            ],
+        )
