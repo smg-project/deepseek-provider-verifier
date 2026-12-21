@@ -1,4 +1,4 @@
-"""The opt-in vision profile: generated images, as run (diagnostic) and once calibrated."""
+"""The opt-in vision profiles: generated images, v1 as run (diagnostic) and v2 calibrated."""
 
 import base64
 import json
@@ -23,6 +23,7 @@ from deepseek_provider_verifier.vision_fixtures import FIXTURE_PREFIX, data_url
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "configs/vision.example.toml"
 V1 = ROOT / "profiles/deepseek-vision-2026-12-21-v1.json"
+V2 = ROOT / "profiles/deepseek-vision-2026-12-21-v2.json"
 VISION_IDS = [f"V{i:02d}" for i in range(1, 10)]
 PROTOCOLS = ("chat", "responses")
 IMAGE_PART = {"chat": "image_url", "responses": "input_image"}
@@ -53,7 +54,7 @@ def test_plan_reports_ceilings_and_passes_strict_preflight(capsys, monkeypatch):
     assert (len(m["cases"]), m["request_ceiling"]) == (34, 48)
     assert plan["missing_prerequisites"] == ["DEEPSEEK_API_KEY"]
     assert m["budgets"]["concurrency"] == 1 and m["budgets"]["retries"] == 0
-    assert m["profile_snapshot"]["id"] == "deepseek-vision-2026-12-21-v1"
+    assert m["profile_snapshot"]["id"] == "deepseek-vision-2026-12-21-v2"
     assert {c["template_id"] for c in m["cases"]} == {"C01", *VISION_IDS}
     # Each case states its own output limit; only V01 and V02 also run thinking.
     thinking = {c["template_id"] for c in m["cases"] if c["mode"] == "thinking"}
@@ -271,28 +272,20 @@ def provider(fault=None):
     return handler
 
 
-def vision_manifest(promote):
-    config, profile = _load_configuration(CONFIG, None)
+def vision_manifest(path=V2):
+    config, _ = _load_configuration(CONFIG, None)
     config = _select_endpoints(config, ["flash"])
-    if promote:
-        # Simulates a future calibration; the shipped rules stay diagnostic.
-        profile = profile.model_copy(
-            update={
-                "rules": [
-                    r.model_copy(update={"maturity": "calibrated", "gating": True})
-                    if r.conditions.get("gate_candidate")
-                    else r
-                    for r in profile.rules
-                ]
-            }
-        )
+    profile = load_profile(path)
+    config = config.model_copy(
+        update={"run": config.run.model_copy(update={"profile": profile.id})}
+    )
     preset = profile.presets["vision"]
     return build_manifest(
         config, profile, load_cases(config.run.protocols, preset.case_ids)
     )
 
 
-def test_documented_behavior_passes_every_case_once_calibrated():
+def test_documented_behavior_passes_every_calibrated_case():
     requests = []
     handler = provider()
 
@@ -300,15 +293,15 @@ def test_documented_behavior_passes_every_case_once_calibrated():
         requests.append(request)
         return handler(request)
 
-    m = vision_manifest(promote=True)
+    m = vision_manifest()
     result = run(m, recorded)
     assert result.counts == {"PASS": 34}
     assert len(requests) == result.budget_usage["flash"] == m.request_ceiling == 48
     assert result.exit_code == 0
 
 
-def test_shipped_profile_measures_without_gating():
-    result = run(vision_manifest(promote=False), provider())
+def test_v1_as_run_measures_without_gating():
+    result = run(vision_manifest(V1), provider())
     assert result.counts == {"PASS": 4, "INCONCLUSIVE": 30}
     vision = [r for r in result.case_results if not r.case_id.startswith("C01")]
     assert not any(a.status == "FAIL" for r in vision for a in r.assertions)
@@ -332,18 +325,22 @@ def test_shipped_profile_measures_without_gating():
     ],
 )
 def test_each_deviation_fails_its_cases(fault, failed):
-    result = run(vision_manifest(promote=True), provider(fault))
+    result = run(vision_manifest(), provider(fault))
     assert statuses(result).get("FAIL", set()) == {
         (p, i) for p in PROTOCOLS for i in failed
     }
 
 
-def test_rejected_images_fail_the_shipped_profile_too():
+def test_rejected_images_fail_the_shipped_profiles():
     # The defect this profile was written for: every image request rejected.
-    result = run(vision_manifest(promote=False), provider("images_rejected"))
+    # v1 records the failed answers without gating, so the run ends exit 2.
+    as_run = run(vision_manifest(V1), provider("images_rejected"))
+    answers = {"V01", "V02", "V03", "V04", "V05", "V09"}
+    assert statuses(as_run)["FAIL"] == {(p, i) for p in PROTOCOLS for i in answers}
+    assert as_run.exit_code == 2
+    # v2 gates the token checks, which need status 200, so the run fails.
+    result = run(vision_manifest(), provider("images_rejected"))
     assert statuses(result)["FAIL"] == {
-        (p, i) for p in PROTOCOLS for i in ("V01", "V02", "V03", "V04", "V05", "V09")
+        (p, i) for p in PROTOCOLS for i in answers | {"V06", "V08"}
     }
-    # V06 to V08 stay INCONCLUSIVE, and any INCONCLUSIVE required case makes
-    # the run insufficient (exit 2) rather than failed (exit 1).
-    assert result.exit_code == 2
+    assert result.exit_code == 1

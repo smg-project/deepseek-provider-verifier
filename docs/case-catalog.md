@@ -244,9 +244,10 @@ Two recipe features exist for this catalog and are available to any case:
 ## Opt-in vision catalog
 
 `cases/vision.jsonl` holds V01–V09 image input cases (dataset `vision-v1`),
-loaded only when a preset names them; `deepseek-vision-2026-12-21-v1` selects
-them with C01 as the functional control. The table, sources and scope are in
-[contract sources](contract-sources.md#image-input-december-21).
+loaded only when a preset names them; `deepseek-vision-2026-12-21-v1`
+(diagnostic, as run) and `deepseek-vision-2026-12-21-v2` (calibrated) select
+them with C01 as the functional control. The table, sources, scope and
+calibration are in [contract sources](contract-sources.md#image-input-december-21).
 
 The templates spell each protocol's content parts literally (Chat `text` and
 `image_url`; Responses `input_text` and `input_image`). Only image URLs are

@@ -1,0 +1,636 @@
+{
+  "schema_version": 1,
+  "id": "deepseek-vision-2026-12-21-v2",
+  "models": [
+    "deepseek-flash"
+  ],
+  "rules": [
+    {
+      "schema_version": 1,
+      "id": "chat.output.present",
+      "protocol": "chat",
+      "conditions": {
+        "case_ids": [
+          "C01",
+          "C03"
+        ],
+        "mode": "any",
+        "models": [
+          "deepseek-flash",
+          "deepseek-v4-pro"
+        ],
+        "calibrated_variants": [
+          "C01.chat.non_thinking.nonstream",
+          "C01.chat.non_thinking.stream",
+          "C03.chat.thinking.nonstream",
+          "C03.chat.thinking.stream"
+        ],
+        "calibration_evidence": "docs/calibration/official-both-models-2026-09-22.json"
+      },
+      "expectation": "A successful Chat response exposes assistant output in the documented choice shape.",
+      "assertion_id": "chat_output_present",
+      "source_url": "https://api-docs.deepseek.com/api/create-chat-completion/",
+      "source_section": "Responses / 200",
+      "retrieved_at": "2026-09-22T00:18:58Z",
+      "source_sha256": "4c2384d7ad4e5f1929edb922900b2a96546a7e699e8b067d6e82dcb9a330989d",
+      "evidence_status": "documented",
+      "maturity": "calibrated",
+      "gating": true
+    },
+    {
+      "schema_version": 1,
+      "id": "responses.output.present",
+      "protocol": "responses",
+      "conditions": {
+        "case_ids": [
+          "C01",
+          "C03"
+        ],
+        "mode": "any",
+        "models": [
+          "deepseek-flash",
+          "deepseek-v4-pro"
+        ],
+        "calibrated_variants": [
+          "C01.responses.non_thinking.nonstream",
+          "C01.responses.non_thinking.stream",
+          "C03.responses.thinking.nonstream",
+          "C03.responses.thinking.stream"
+        ],
+        "calibration_evidence": "docs/calibration/official-both-models-2026-09-22.json"
+      },
+      "expectation": "A successful Responses result exposes typed output items.",
+      "assertion_id": "responses_output_present",
+      "source_url": "https://api-docs.deepseek.com/api/create-response/",
+      "source_section": "Responses / 200",
+      "retrieved_at": "2026-09-22T00:18:58Z",
+      "source_sha256": "5654c002d08e81b7f366568f988ed19c2f97f7c90118aa24e00a47a922faa3c8",
+      "evidence_status": "documented",
+      "maturity": "calibrated",
+      "gating": true
+    },
+    {
+      "schema_version": 1,
+      "id": "chat.vision.v01",
+      "protocol": "chat",
+      "conditions": {
+        "case_ids": [
+          "V01"
+        ],
+        "models": [
+          "deepseek-flash"
+        ],
+        "model_releases": [
+          "DeepSeek-V4.1-Flash-1214"
+        ],
+        "calibrated_variants": [
+          "V01.chat.non_thinking.nonstream",
+          "V01.chat.non_thinking.stream",
+          "V01.chat.thinking.nonstream",
+          "V01.chat.thinking.stream"
+        ],
+        "calibration_evidence": "docs/calibration/official-vision-2026-12-21.json"
+      },
+      "expectation": "A Chat request with one generated solid-blue PNG as a data-URL image_url part is accepted, and the reply is the color word blue.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://github.com/smg-project/deepseek-provider-verifier",
+      "source_section": "docs/contract-sources.md (generated vision fixtures)",
+      "retrieved_at": "2026-12-21T08:05:03Z",
+      "source_sha256": null,
+      "evidence_status": "project-policy",
+      "maturity": "calibrated",
+      "gating": true
+    },
+    {
+      "schema_version": 1,
+      "id": "chat.vision.v02",
+      "protocol": "chat",
+      "conditions": {
+        "case_ids": [
+          "V02"
+        ],
+        "models": [
+          "deepseek-flash"
+        ],
+        "model_releases": [
+          "DeepSeek-V4.1-Flash-1214"
+        ],
+        "calibrated_variants": [
+          "V02.chat.non_thinking.nonstream",
+          "V02.chat.non_thinking.stream",
+          "V02.chat.thinking.nonstream",
+          "V02.chat.thinking.stream"
+        ],
+        "calibration_evidence": "docs/calibration/official-vision-2026-12-21.json"
+      },
+      "expectation": "A Chat request with one generated PNG showing the code 7KX4 is accepted, and the reply is 7KX4: the pixels reached the model intact.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://github.com/smg-project/deepseek-provider-verifier",
+      "source_section": "docs/contract-sources.md (generated vision fixtures)",
+      "retrieved_at": "2026-12-21T08:05:03Z",
+      "source_sha256": null,
+      "evidence_status": "project-policy",
+      "maturity": "calibrated",
+      "gating": true
+    },
+    {
+      "schema_version": 1,
+      "id": "chat.vision.v03",
+      "protocol": "chat",
+      "conditions": {
+        "case_ids": [
+          "V03"
+        ],
+        "models": [
+          "deepseek-flash"
+        ],
+        "model_releases": [
+          "DeepSeek-V4.1-Flash-1214"
+        ],
+        "calibrated_variants": [
+          "V03.chat.non_thinking.nonstream"
+        ],
+        "calibration_evidence": "docs/calibration/official-vision-2026-12-21.json"
+      },
+      "expectation": "Two generated images, red then green, both reach the model in order: the reply naming each image's color is red-green.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://github.com/smg-project/deepseek-provider-verifier",
+      "source_section": "docs/contract-sources.md (generated vision fixtures)",
+      "retrieved_at": "2026-12-21T08:05:03Z",
+      "source_sha256": null,
+      "evidence_status": "project-policy",
+      "maturity": "calibrated",
+      "gating": true
+    },
+    {
+      "schema_version": 1,
+      "id": "chat.vision.v04",
+      "protocol": "chat",
+      "conditions": {
+        "case_ids": [
+          "V04"
+        ],
+        "models": [
+          "deepseek-flash"
+        ],
+        "model_releases": [
+          "DeepSeek-V4.1-Flash-1214"
+        ],
+        "calibrated_variants": [
+          "V04.chat.non_thinking.nonstream"
+        ],
+        "calibration_evidence": "docs/calibration/official-vision-2026-12-21.json"
+      },
+      "expectation": "Text, a generated red image and text interleave in one Chat message: the reply naming the image's color is red.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://github.com/smg-project/deepseek-provider-verifier",
+      "source_section": "docs/contract-sources.md (generated vision fixtures)",
+      "retrieved_at": "2026-12-21T08:05:03Z",
+      "source_sha256": null,
+      "evidence_status": "project-policy",
+      "maturity": "calibrated",
+      "gating": true
+    },
+    {
+      "schema_version": 1,
+      "id": "chat.vision.v05",
+      "protocol": "chat",
+      "conditions": {
+        "case_ids": [
+          "V05"
+        ],
+        "models": [
+          "deepseek-flash"
+        ],
+        "model_releases": [
+          "DeepSeek-V4.1-Flash-1214"
+        ],
+        "calibrated_variants": [
+          "V05.chat.non_thinking.nonstream"
+        ],
+        "calibration_evidence": "docs/calibration/official-vision-2026-12-21.json"
+      },
+      "expectation": "An image sent in turn 1 replays in the history: asked in turn 2, the reply is the code X47K shown in it.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://github.com/smg-project/deepseek-provider-verifier",
+      "source_section": "docs/contract-sources.md (generated vision fixtures)",
+      "retrieved_at": "2026-12-21T08:05:03Z",
+      "source_sha256": null,
+      "evidence_status": "project-policy",
+      "maturity": "calibrated",
+      "gating": true
+    },
+    {
+      "schema_version": 1,
+      "id": "chat.vision.v06",
+      "protocol": "chat",
+      "conditions": {
+        "case_ids": [
+          "V06"
+        ],
+        "models": [
+          "deepseek-flash"
+        ],
+        "model_releases": [
+          "DeepSeek-V4.1-Flash-1214"
+        ],
+        "calibrated_variants": [
+          "V06.chat.non_thinking.nonstream"
+        ],
+        "calibration_evidence": "docs/calibration/official-vision-2026-12-21.json"
+      },
+      "expectation": "Images count as prompt tokens: with only the image parts differing, one image adds more than 16 prompt tokens to the text-only request, and a second image more than 16 again.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://api-docs.deepseek.com/guides/vision/",
+      "source_section": "Token Usage",
+      "retrieved_at": "2026-12-21T08:05:03Z",
+      "source_sha256": "e427c89690f9a4eed7202b6721fd57137ca79e0687eac4b77ecab409a117e8cc",
+      "evidence_status": "documented",
+      "maturity": "calibrated",
+      "gating": true
+    },
+    {
+      "schema_version": 1,
+      "id": "chat.vision.v07",
+      "protocol": "chat",
+      "conditions": {
+        "case_ids": [
+          "V07"
+        ],
+        "models": [
+          "deepseek-flash"
+        ],
+        "model_releases": [
+          "DeepSeek-V4.1-Flash-1214"
+        ],
+        "calibrated_variants": [
+          "V07.chat.non_thinking.nonstream"
+        ],
+        "calibration_evidence": "docs/calibration/official-vision-2026-12-21.json"
+      },
+      "expectation": "A Chat request with an image in an assistant message is rejected with a 4xx status.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://api-docs.deepseek.com/guides/vision/",
+      "source_section": "Restrictions",
+      "retrieved_at": "2026-12-21T08:05:03Z",
+      "source_sha256": "e427c89690f9a4eed7202b6721fd57137ca79e0687eac4b77ecab409a117e8cc",
+      "evidence_status": "documented",
+      "maturity": "calibrated",
+      "gating": true
+    },
+    {
+      "schema_version": 1,
+      "id": "chat.vision.v08",
+      "protocol": "chat",
+      "conditions": {
+        "case_ids": [
+          "V08"
+        ],
+        "models": [
+          "deepseek-flash"
+        ],
+        "model_releases": [
+          "DeepSeek-V4.1-Flash-1214"
+        ],
+        "calibrated_variants": [
+          "V08.chat.non_thinking.nonstream"
+        ],
+        "calibration_evidence": "docs/calibration/official-vision-2026-12-21.json"
+      },
+      "expectation": "Image tokens follow the documented resizing: 64x64 and 256x256 images count the same (both scaled up), 1400x1400 and 2000x2000 the same (both scaled down), and 1024x1024 lies more than 16 tokens between them.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://api-docs.deepseek.com/guides/vision/",
+      "source_section": "Token Usage",
+      "retrieved_at": "2026-12-21T08:05:03Z",
+      "source_sha256": "e427c89690f9a4eed7202b6721fd57137ca79e0687eac4b77ecab409a117e8cc",
+      "evidence_status": "documented",
+      "maturity": "calibrated",
+      "gating": true
+    },
+    {
+      "schema_version": 1,
+      "id": "chat.vision.v09",
+      "protocol": "chat",
+      "conditions": {
+        "case_ids": [
+          "V09"
+        ],
+        "models": [
+          "deepseek-flash"
+        ],
+        "model_releases": [
+          "DeepSeek-V4.1-Flash-1214"
+        ],
+        "calibrated_variants": [
+          "V09.chat.non_thinking.nonstream"
+        ],
+        "calibration_evidence": "docs/calibration/official-vision-2026-12-21.json"
+      },
+      "expectation": "An image returned in a tool result reaches the model: the reply is the code 7KX4 shown in it.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://github.com/smg-project/deepseek-provider-verifier",
+      "source_section": "docs/contract-sources.md (generated vision fixtures)",
+      "retrieved_at": "2026-12-21T08:05:03Z",
+      "source_sha256": null,
+      "evidence_status": "project-policy",
+      "maturity": "calibrated",
+      "gating": true
+    },
+    {
+      "schema_version": 1,
+      "id": "responses.vision.v01",
+      "protocol": "responses",
+      "conditions": {
+        "case_ids": [
+          "V01"
+        ],
+        "models": [
+          "deepseek-flash"
+        ],
+        "model_releases": [
+          "DeepSeek-V4.1-Flash-1214"
+        ],
+        "calibrated_variants": [
+          "V01.responses.non_thinking.nonstream",
+          "V01.responses.non_thinking.stream",
+          "V01.responses.thinking.nonstream",
+          "V01.responses.thinking.stream"
+        ],
+        "calibration_evidence": "docs/calibration/official-vision-2026-12-21.json"
+      },
+      "expectation": "A Responses request with one generated solid-blue PNG as a data-URL input_image part is accepted, and the reply is the color word blue.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://github.com/smg-project/deepseek-provider-verifier",
+      "source_section": "docs/contract-sources.md (generated vision fixtures)",
+      "retrieved_at": "2026-12-21T08:05:03Z",
+      "source_sha256": null,
+      "evidence_status": "project-policy",
+      "maturity": "calibrated",
+      "gating": true
+    },
+    {
+      "schema_version": 1,
+      "id": "responses.vision.v02",
+      "protocol": "responses",
+      "conditions": {
+        "case_ids": [
+          "V02"
+        ],
+        "models": [
+          "deepseek-flash"
+        ],
+        "model_releases": [
+          "DeepSeek-V4.1-Flash-1214"
+        ],
+        "calibrated_variants": [
+          "V02.responses.non_thinking.nonstream",
+          "V02.responses.non_thinking.stream",
+          "V02.responses.thinking.nonstream",
+          "V02.responses.thinking.stream"
+        ],
+        "calibration_evidence": "docs/calibration/official-vision-2026-12-21.json"
+      },
+      "expectation": "A Responses request with one generated PNG showing the code 7KX4 is accepted, and the reply is 7KX4: the pixels reached the model intact.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://github.com/smg-project/deepseek-provider-verifier",
+      "source_section": "docs/contract-sources.md (generated vision fixtures)",
+      "retrieved_at": "2026-12-21T08:05:03Z",
+      "source_sha256": null,
+      "evidence_status": "project-policy",
+      "maturity": "calibrated",
+      "gating": true
+    },
+    {
+      "schema_version": 1,
+      "id": "responses.vision.v03",
+      "protocol": "responses",
+      "conditions": {
+        "case_ids": [
+          "V03"
+        ],
+        "models": [
+          "deepseek-flash"
+        ],
+        "model_releases": [
+          "DeepSeek-V4.1-Flash-1214"
+        ],
+        "calibrated_variants": [
+          "V03.responses.non_thinking.nonstream"
+        ],
+        "calibration_evidence": "docs/calibration/official-vision-2026-12-21.json"
+      },
+      "expectation": "Two generated images, red then green, both reach the model in order: the reply naming each image's color is red-green.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://github.com/smg-project/deepseek-provider-verifier",
+      "source_section": "docs/contract-sources.md (generated vision fixtures)",
+      "retrieved_at": "2026-12-21T08:05:03Z",
+      "source_sha256": null,
+      "evidence_status": "project-policy",
+      "maturity": "calibrated",
+      "gating": true
+    },
+    {
+      "schema_version": 1,
+      "id": "responses.vision.v04",
+      "protocol": "responses",
+      "conditions": {
+        "case_ids": [
+          "V04"
+        ],
+        "models": [
+          "deepseek-flash"
+        ],
+        "model_releases": [
+          "DeepSeek-V4.1-Flash-1214"
+        ],
+        "calibrated_variants": [
+          "V04.responses.non_thinking.nonstream"
+        ],
+        "calibration_evidence": "docs/calibration/official-vision-2026-12-21.json"
+      },
+      "expectation": "Text, a generated red image and text interleave in one Responses message: the reply naming the image's color is red.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://github.com/smg-project/deepseek-provider-verifier",
+      "source_section": "docs/contract-sources.md (generated vision fixtures)",
+      "retrieved_at": "2026-12-21T08:05:03Z",
+      "source_sha256": null,
+      "evidence_status": "project-policy",
+      "maturity": "calibrated",
+      "gating": true
+    },
+    {
+      "schema_version": 1,
+      "id": "responses.vision.v05",
+      "protocol": "responses",
+      "conditions": {
+        "case_ids": [
+          "V05"
+        ],
+        "models": [
+          "deepseek-flash"
+        ],
+        "model_releases": [
+          "DeepSeek-V4.1-Flash-1214"
+        ],
+        "calibrated_variants": [
+          "V05.responses.non_thinking.nonstream"
+        ],
+        "calibration_evidence": "docs/calibration/official-vision-2026-12-21.json"
+      },
+      "expectation": "An image sent in turn 1 replays in the history: asked in turn 2, the reply is the code X47K shown in it.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://github.com/smg-project/deepseek-provider-verifier",
+      "source_section": "docs/contract-sources.md (generated vision fixtures)",
+      "retrieved_at": "2026-12-21T08:05:03Z",
+      "source_sha256": null,
+      "evidence_status": "project-policy",
+      "maturity": "calibrated",
+      "gating": true
+    },
+    {
+      "schema_version": 1,
+      "id": "responses.vision.v06",
+      "protocol": "responses",
+      "conditions": {
+        "case_ids": [
+          "V06"
+        ],
+        "models": [
+          "deepseek-flash"
+        ],
+        "model_releases": [
+          "DeepSeek-V4.1-Flash-1214"
+        ],
+        "calibrated_variants": [
+          "V06.responses.non_thinking.nonstream"
+        ],
+        "calibration_evidence": "docs/calibration/official-vision-2026-12-21.json"
+      },
+      "expectation": "Images count as prompt tokens: with only the image parts differing, one image adds more than 16 prompt tokens to the text-only request, and a second image more than 16 again.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://api-docs.deepseek.com/guides/vision/",
+      "source_section": "Token Usage",
+      "retrieved_at": "2026-12-21T08:05:03Z",
+      "source_sha256": "e427c89690f9a4eed7202b6721fd57137ca79e0687eac4b77ecab409a117e8cc",
+      "evidence_status": "documented",
+      "maturity": "calibrated",
+      "gating": true
+    },
+    {
+      "schema_version": 1,
+      "id": "responses.vision.v07",
+      "protocol": "responses",
+      "conditions": {
+        "case_ids": [
+          "V07"
+        ],
+        "models": [
+          "deepseek-flash"
+        ],
+        "model_releases": [
+          "DeepSeek-V4.1-Flash-1214"
+        ],
+        "calibrated_variants": [
+          "V07.responses.non_thinking.nonstream"
+        ],
+        "calibration_evidence": "docs/calibration/official-vision-2026-12-21.json"
+      },
+      "expectation": "A Responses request with an image in an assistant message is rejected with a 4xx status.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://api-docs.deepseek.com/guides/vision/",
+      "source_section": "Restrictions",
+      "retrieved_at": "2026-12-21T08:05:03Z",
+      "source_sha256": "e427c89690f9a4eed7202b6721fd57137ca79e0687eac4b77ecab409a117e8cc",
+      "evidence_status": "documented",
+      "maturity": "calibrated",
+      "gating": true
+    },
+    {
+      "schema_version": 1,
+      "id": "responses.vision.v08",
+      "protocol": "responses",
+      "conditions": {
+        "case_ids": [
+          "V08"
+        ],
+        "models": [
+          "deepseek-flash"
+        ],
+        "model_releases": [
+          "DeepSeek-V4.1-Flash-1214"
+        ],
+        "calibrated_variants": [
+          "V08.responses.non_thinking.nonstream"
+        ],
+        "calibration_evidence": "docs/calibration/official-vision-2026-12-21.json"
+      },
+      "expectation": "Image tokens follow the documented resizing: 64x64 and 256x256 images count the same (both scaled up), 1400x1400 and 2000x2000 the same (both scaled down), and 1024x1024 lies more than 16 tokens between them.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://api-docs.deepseek.com/guides/vision/",
+      "source_section": "Token Usage",
+      "retrieved_at": "2026-12-21T08:05:03Z",
+      "source_sha256": "e427c89690f9a4eed7202b6721fd57137ca79e0687eac4b77ecab409a117e8cc",
+      "evidence_status": "documented",
+      "maturity": "calibrated",
+      "gating": true
+    },
+    {
+      "schema_version": 1,
+      "id": "responses.vision.v09",
+      "protocol": "responses",
+      "conditions": {
+        "case_ids": [
+          "V09"
+        ],
+        "models": [
+          "deepseek-flash"
+        ],
+        "model_releases": [
+          "DeepSeek-V4.1-Flash-1214"
+        ],
+        "calibrated_variants": [
+          "V09.responses.non_thinking.nonstream"
+        ],
+        "calibration_evidence": "docs/calibration/official-vision-2026-12-21.json"
+      },
+      "expectation": "An image returned in a tool result reaches the model: the reply is the code 7KX4 shown in it.",
+      "assertion_id": "case_oracle",
+      "source_url": "https://github.com/smg-project/deepseek-provider-verifier",
+      "source_section": "docs/contract-sources.md (generated vision fixtures)",
+      "retrieved_at": "2026-12-21T08:05:03Z",
+      "source_sha256": null,
+      "evidence_status": "project-policy",
+      "maturity": "calibrated",
+      "gating": true
+    }
+  ],
+  "presets": {
+    "vision": {
+      "schema_version": 1,
+      "max_requests_per_protocol": 24,
+      "max_requests_per_endpoint": 48,
+      "max_total_requests": 96,
+      "max_requests_per_conversation": 5,
+      "max_retries": 0,
+      "concurrency": 1,
+      "case_deadline_seconds": 300,
+      "mode_max_output_tokens": {
+        "non_thinking": 512,
+        "thinking": 4096
+      },
+      "case_ids": [
+        "C01",
+        "V01",
+        "V02",
+        "V03",
+        "V04",
+        "V05",
+        "V06",
+        "V07",
+        "V08",
+        "V09"
+      ],
+      "attached_assertion_case_ids": []
+    }
+  }
+}

@@ -343,17 +343,91 @@ truncation visible.
 | V08 | siblings: one gray image of 64, 256, 1024, 1400 and 2000 px square | 64 = 256 and 1400 = 2000 prompt tokens; 1024 exceeds 256, and 1400 exceeds 1024, by more than 16 | documented |
 | V09 | the `7KX4` image returned by a tool (Chat tool message; Responses `function_call_output`), `tool_choice` `none` | `7KX4` | project-policy |
 
-Every V rule is **diagnostic and non-gating**, with `conditions.gate_candidate`
-`true`, because no capture against the official API exists yet; until one does,
-a run ends INCONCLUSIVE, not PASS. The sibling margins are lower bounds from
-the documented resizing, not exact counts: the guide's token calculator is an
-estimate and defers to the usage the API reports. Calibration is a separate,
-dated step, as for the effort profile: run this profile against `deepseek-flash`
-once the user clears a live run, record the exact image token counts as
-`observed` evidence, and publish a v2 profile that promotes only what passed.
+In v1, as run, every V rule is **diagnostic and non-gating**, with
+`conditions.gate_candidate` `true`, because no capture against the official API
+existed yet. The sibling margins are lower bounds from the documented resizing,
+not exact counts: the guide's token calculator is an estimate and defers to the
+usage the API reports. The
+[official calibration](#official-vision-calibration-december-21) below promotes
+them in v2.
 
 Not covered: more than two images in a request, a system message image, the
 1024-token cap per image, the `detail` levels, http(s) URLs and `file_id`, JPEG, GIF and WebP, the request
 size limit, and how well the model reads real images. The last belongs to
 benchmarks such as OCRBench and MMMU, which use third-party datasets and paid
 model output, and is outside this profile.
+
+## Official vision calibration, December 21
+
+The user cleared live runs of `deepseek-vision-2026-12-21-v1` outside the usual
+20:00–22:00 America/Los_Angeles window, against `https://api.deepseek.com/` for
+`deepseek-flash` (declared `DeepSeek-V4.1-Flash-1214`; `GET /models` listed
+`deepseek-flash` and `deepseek-v4-pro` before each run). Raw captures stay
+private; the [content-free record](calibration/official-vision-2026-12-21.json)
+holds the hashes, per-trial request and evidence hashes, the reported
+prompt-token counts, the repetition counts and the replay results.
+
+**Capture.** Revision `210c477` ran the preset once, planned at **09:14:53 PST
+on 2026-12-21** (artifacts last written at 09:15:29 PST): 48 inference requests,
+46 HTTP 200 and 2 HTTP 400 (V07 on both protocols), no transport or server
+errors, verified integrity. The result was 4 PASS and 30 INCONCLUSIVE with no
+failed assertion, exit 2. A run three minutes earlier, with V03 still asking for
+the two colors joined by a comma, is not a source: one Responses answer put a
+space after the comma, so V03 now asks for a hyphen.
+
+Observed prompt tokens, identical on both protocols:
+
+| Requests | Prompt tokens |
+| --- | --- |
+| V06 text only; one image; two images | 11; 196; 381 |
+| V08 gray image of 64, 256, 1024, 1400 and 2000 px square | 196; 196; 664; 1006; 1006 |
+
+Each 32×32 image added 185 tokens, and the 1024-pixel image lies between the
+scaled-up and scaled-down sizes, so V08's assumption that it keeps its size held.
+
+**Repetitions.** The answer cases compare the reply with exact text, so one
+capture cannot show that the official API answers them reliably: sampling varies
+even at a fixed temperature, and DPV sends none, so the API's default applies.
+The same revision therefore ran V01–V05 and V09 100 times each on both
+protocols, planned at **11:54:41 PST on 2026-12-21** (artifacts last written at
+12:42:53 PST). The measurement profile was v1's rules and cases, with the vision
+preset narrowed to these six cases and its budgets raised. It sent 2,600
+inference requests, all HTTP 200, none retried, with verified integrity. Every
+one of the 24 variants gave the expected answer in all 100 repetitions, so each
+variant's agreement rate is at least about 96.3% (Wilson 95%), not proven to be
+100%.
+
+`deepseek-vision-2026-12-21-v2` keeps the v1 workload and request payloads and
+promotes rules within the recorded variant, scoped by `models`,
+`model_releases` and `calibrated_variants`:
+
+- V06–V08 (token counts and the assistant-image status) on the capture alone,
+  since they do not depend on sampling;
+- V01–V05 and V09 (the answers) because every variant also agreed in all 100
+  repetitions.
+
+All 18 V rules now gate for `deepseek-flash` declared as
+`DeepSeek-V4.1-Flash-1214`. Promoting answer rules on repeated agreement is new
+here: earlier calibrations used one capture per variant, and repeated trials
+appeared only in the reliability suites, which do not gate. A disagreement on a
+candidate is a FAIL; before calling it a defect, rerun that variant with
+`repetitions` and compare it with a fresh reference using `dpv compare`.
+
+The calibration is reproduced by exact-request replay of the capture, with zero
+live calls; the repetition run is checked by its artifact hashes and counted
+again:
+
+```sh
+uv run python scripts/replay_vision_calibration.py \
+  --evidence runs/vision-2026-12-21-live2 \
+  --repeat-evidence runs/vision-2026-12-21-rep100
+uv run python scripts/replay_vision_calibration.py --evidence runs/vision-2026-12-21-live2 \
+  --out runs/vision-2026-12-21-replay-v2
+uv run dpv assess runs/vision-2026-12-21-replay-v2 \
+  --out runs/vision-2026-12-21-assess-v2 --policy strict-contract-v1
+```
+
+The first command must reproduce the record. Under v2 the replay gives 34 PASS
+with all 172 assertions passing and exit 0, and acceptance under
+`strict-contract-v1` is PASS (exit 0). A replay directory is new scoring of old
+exchanges, not a live run.
